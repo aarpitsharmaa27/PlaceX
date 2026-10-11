@@ -1,4 +1,29 @@
+cd /home/arpit/Documents/PlaceX
+
+cat > .gitignore <<'EOF'
+# Python
 .venv/
-.env
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+*.save
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+
+# Local backups
+backups/
+data/backups/
+
+# Editor and OS files
+.vscode/
+.DS_Store
+EOF
+# Frontend backup files
+frontend/src/*.backup

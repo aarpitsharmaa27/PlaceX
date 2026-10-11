@@ -17,6 +17,7 @@ class InterviewRoundResponse(BaseModel):
 class InterviewExperienceResponse(BaseModel):
     id: int
     company_id: int
+    company_name: str | None = None
     raw_document_id: int
     role: str | None = None
     year: int | None = None

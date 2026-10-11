@@ -1,8 +1,13 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy import or_, cast, String
 
 from app.database import SessionLocal
-from app.models import InterviewExperience, InterviewRound
+from app.models import (
+    Company,
+    InterviewExperience,
+    InterviewRound,
+)
 from app.schemas.interview_experience import (
     InterviewExperienceResponse,
     InterviewExperienceDetailResponse,
@@ -25,20 +30,140 @@ def get_db():
         db.close()
 
 
-@router.get(
-    "/",
-    response_model=list[InterviewExperienceResponse],
-)
+@router.get("/")
 def get_interview_experiences(
+    company_id: int | None = None,
+    search: str | None = None,
+    page: int = 1,
+    limit: int = 10,
     db: Session = Depends(get_db),
 ):
-    experiences = (
-        db.query(InterviewExperience)
+    # -----------------------------------------
+    # Safety checks
+    # -----------------------------------------
+
+    if page < 1:
+        page = 1
+
+    if limit < 1:
+        limit = 10
+
+    if limit > 50:
+        limit = 50
+
+    # -----------------------------------------
+    # Base query
+    #
+    # InterviewExperience + Company
+    # -----------------------------------------
+
+    query = (
+        db.query(
+            InterviewExperience,
+            Company.name.label("company_name"),
+        )
+        .join(
+            Company,
+            InterviewExperience.company_id == Company.id,
+        )
+    )
+
+    # -----------------------------------------
+    # Company filter
+    # -----------------------------------------
+
+    if company_id is not None:
+        query = query.filter(
+            InterviewExperience.company_id == company_id
+        )
+
+    # -----------------------------------------
+    # Search filter
+    # -----------------------------------------
+
+    if search and search.strip():
+        search_text = f"%{search.strip()}%"
+
+        query = query.filter(
+            or_(
+                InterviewExperience.experience_text.ilike(
+                    search_text
+                ),
+                InterviewExperience.role.ilike(
+                    search_text
+                ),
+                cast(
+                    InterviewExperience.year,
+                    String,
+                ).ilike(search_text),
+                InterviewExperience.selection_status.ilike(
+                    search_text
+                ),
+                InterviewExperience.source_type.ilike(
+                    search_text
+                ),
+                Company.name.ilike(search_text),
+            )
+        )
+
+    # -----------------------------------------
+    # Total records
+    # -----------------------------------------
+
+    total = query.count()
+
+    # -----------------------------------------
+    # Pagination
+    # -----------------------------------------
+
+    offset = (page - 1) * limit
+
+    results = (
+        query
         .order_by(InterviewExperience.id)
+        .offset(offset)
+        .limit(limit)
         .all()
     )
 
-    return experiences
+    # -----------------------------------------
+    # Build response
+    # -----------------------------------------
+
+    items = []
+
+    for experience, company_name in results:
+        items.append(
+            {
+                "id": experience.id,
+                "company_id": experience.company_id,
+                "company_name": company_name,
+                "raw_document_id": experience.raw_document_id,
+                "role": experience.role,
+                "year": experience.year,
+                "selection_status": experience.selection_status,
+                "experience_text": experience.experience_text,
+                "source_type": experience.source_type,
+            }
+        )
+
+    # -----------------------------------------
+    # Total pages
+    # -----------------------------------------
+
+    total_pages = (
+        (total + limit - 1) // limit
+        if total > 0
+        else 0
+    )
+
+    return {
+        "items": items,
+        "page": page,
+        "limit": limit,
+        "total": total,
+        "total_pages": total_pages,
+    }
 
 
 @router.get(
@@ -49,36 +174,62 @@ def get_interview_experience(
     experience_id: int,
     db: Session = Depends(get_db),
 ):
-    experience = (
-        db.query(InterviewExperience)
-        .filter(InterviewExperience.id == experience_id)
+    # -----------------------------------------
+    # Get experience + company name
+    # -----------------------------------------
+
+    result = (
+        db.query(
+            InterviewExperience,
+            Company.name.label("company_name"),
+        )
+        .join(
+            Company,
+            InterviewExperience.company_id == Company.id,
+        )
+        .filter(
+            InterviewExperience.id == experience_id
+        )
         .first()
     )
 
-    if experience is None:
+    if result is None:
         raise HTTPException(
             status_code=404,
             detail="Interview experience not found",
         )
 
+    experience, company_name = result
+
+    # -----------------------------------------
+    # Get rounds
+    # -----------------------------------------
+
     rounds = (
         db.query(InterviewRound)
-        .filter(InterviewRound.experience_id == experience_id)
-        .order_by(InterviewRound.round_number)
+        .filter(
+            InterviewRound.experience_id == experience_id
+        )
+        .order_by(
+            InterviewRound.round_number
+        )
         .all()
     )
 
+    # -----------------------------------------
+    # Return detailed response
+    # -----------------------------------------
+
     return {
-        **{
-            "id": experience.id,
-            "company_id": experience.company_id,
-            "raw_document_id": experience.raw_document_id,
-            "role": experience.role,
-            "year": experience.year,
-            "selection_status": experience.selection_status,
-            "experience_text": experience.experience_text,
-            "source_type": experience.source_type,
-        },
+        "id": experience.id,
+        "company_id": experience.company_id,
+        "company_name": company_name,
+        "raw_document_id": experience.raw_document_id,
+        "role": experience.role,
+        "year": experience.year,
+        "selection_status": experience.selection_status,
+        "experience_text": experience.experience_text,
+        "source_type": experience.source_type,
         "rounds": rounds,
     }
 
@@ -91,9 +242,15 @@ def get_interview_rounds(
     experience_id: int,
     db: Session = Depends(get_db),
 ):
+    # -----------------------------------------
+    # Check experience exists
+    # -----------------------------------------
+
     experience = (
         db.query(InterviewExperience)
-        .filter(InterviewExperience.id == experience_id)
+        .filter(
+            InterviewExperience.id == experience_id
+        )
         .first()
     )
 
@@ -103,10 +260,18 @@ def get_interview_rounds(
             detail="Interview experience not found",
         )
 
+    # -----------------------------------------
+    # Get rounds
+    # -----------------------------------------
+
     rounds = (
         db.query(InterviewRound)
-        .filter(InterviewRound.experience_id == experience_id)
-        .order_by(InterviewRound.round_number)
+        .filter(
+            InterviewRound.experience_id == experience_id
+        )
+        .order_by(
+            InterviewRound.round_number
+        )
         .all()
     )
 
