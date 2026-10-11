@@ -17,10 +17,10 @@ if not DATABASE_URL:
         "or your hosting provider's environment variables."
     )
 
-if DATABASE_URL.startswith("postgres://"):
+if DATABASE_URL.startswith("postgresql+psycopg://"):
     DATABASE_URL = DATABASE_URL.replace(
-        "postgres://",
-        "postgresql://",
+        "postgresql+psycopg://",
+        "postgresql+psycopg://",
         1,
     )
 
