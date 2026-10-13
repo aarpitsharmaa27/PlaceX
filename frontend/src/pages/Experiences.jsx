@@ -104,7 +104,7 @@ function Experiences() {
             2. We can show company name on cards
           */
           const companiesResponse = await fetch(
-            "${API_BASE}/companies/"
+            `${API_BASE}/companies/`
           );
 
           if (!companiesResponse.ok) {
@@ -1038,46 +1038,91 @@ function Experiences() {
 
                   {/* FULL EXPERIENCE */}
 
-                  <div className="experience-content">
+                  
+{/* FULL EXPERIENCE */}
+<div className="experience-content">
+  <h3>📝 Interview Experience</h3>
 
-                    <h3>
-                      📝 Interview Experience
-                    </h3>
+  <div className="experience-text">
+    {experience.experience_text ? (
+      experience.experience_text
+        // Split on blank lines to keep sections readable
+        .split(/\n\s*\n/)
+        .map((section, sectionIndex) => {
+          const lines = section
+            .split("\n")
+            .map((line) => line.trim())
+            .filter(Boolean);
 
-                    <div className="experience-text">
+          if (!lines.length) return null;
 
-                      {experience.experience_text ? (
+          const headingPattern =
+            /^(introduction|selection process|myth busters|conclusion|coding round|technical interview|hr round|round \d+|interview experience)$/i;
 
-                        experience.experience_text
-                          .split("\n")
-                          .map(
-                            (
-                              line,
-                              lineIndex
-                            ) => (
+          const maskIdentity = (text) =>
+            text
+              .replace(
+                /\b(?:IIT|NIT|IIIT)\s+[A-Z][A-Za-z-]*(?:\s+[A-Z][A-Za-z-]*)*/g,
+                "[University hidden]"
+              )
+              .replace(
+                /\b(?:at|from|in)\s+[A-Z][a-z]+\s+[A-Z][a-z]+\b/g,
+                (match) => {
+                  if (/^(at|from|in)\s+(the|my|one|some)\b/i.test(match)) {
+                    return match;
+                  }
+                  return "[Identity hidden]";
+                }
+              );
 
-                              <p
-                                key={lineIndex}
-                              >
-                                {line.trim() ||
-                                  "\u00A0"}
-                              </p>
+          const isHeading = (line) =>
+            headingPattern.test(line.replace(/:$/, ""));
 
-                            )
-                          )
+          const isBullet = (line) =>
+            /^([-•*]|\d+[.)])\s+/.test(line);
 
-                      ) : (
-
-                        <p>
-                          No experience details
-                          available.
-                        </p>
-
+          return (
+            <section
+              className="experience-section"
+              key={sectionIndex}
+            >
+              {isHeading(lines[0]) ? (
+                <>
+                  <h4>{lines[0].replace(/:$/, "")}</h4>
+                  {lines.slice(1).map((line, index) =>
+                    isBullet(line) ? (
+                      <li key={index}>
+                        {maskIdentity(
+                          line.replace(/^([-•*]|\d+[.)])\s+/, "")
+                        )}
+                      </li>
+                    ) : (
+                      <p key={index}>{maskIdentity(line)}</p>
+                    )
+                  )}
+                </>
+              ) : (
+                lines.map((line, index) =>
+                  isBullet(line) ? (
+                    <li key={index}>
+                      {maskIdentity(
+                        line.replace(/^([-•*]|\d+[.)])\s+/, "")
                       )}
+                    </li>
+                  ) : (
+                    <p key={index}>{maskIdentity(line)}</p>
+                  )
+                )
+              )}
+            </section>
+          );
+        })
+    ) : (
+      <p>No experience details available.</p>
+    )}
+  </div>
+</div>
 
-                    </div>
-
-                  </div>
 
                   {/* FOOTER */}
 

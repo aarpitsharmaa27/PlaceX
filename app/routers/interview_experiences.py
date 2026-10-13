@@ -29,7 +29,33 @@ def get_db():
     finally:
         db.close()
 
+import re
 
+
+def anonymize_experience_text(text: str | None) -> str | None:
+    if not text:
+        return text
+
+    text = re.sub(
+        r"\bIIT\s+[A-Z][A-Za-z]*(?:\s+[A-Z][A-Za-z]*)*",
+        "[University hidden]",
+        text,
+    )
+
+    text = re.sub(
+        r"\bI am\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,3}",
+        "I am [Name hidden]",
+        text,
+    )
+
+    text = re.sub(
+        r"\bMy name is\s+[A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,3}",
+        "My name is [Name hidden]",
+        text,
+        flags=re.IGNORECASE,
+    )
+
+    return text
 @router.get("/")
 def get_interview_experiences(
     company_id: int | None = None,
@@ -142,7 +168,9 @@ def get_interview_experiences(
                 "role": experience.role,
                 "year": experience.year,
                 "selection_status": experience.selection_status,
-                "experience_text": experience.experience_text,
+                "experience_text": anonymize_experience_text(
+    experience.experience_text
+),
                 "source_type": experience.source_type,
             }
         )
@@ -228,7 +256,9 @@ def get_interview_experience(
         "role": experience.role,
         "year": experience.year,
         "selection_status": experience.selection_status,
-        "experience_text": experience.experience_text,
+        "experience_text": anonymize_experience_text(
+    experience.experience_text
+),
         "source_type": experience.source_type,
         "rounds": rounds,
     }

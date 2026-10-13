@@ -11507,4 +11507,33 @@ CSS
     margin-left: 53px;
   }
 }
+.experience-section {
+  margin: 0 0 22px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid #e8eaf2;
+}
 
+.experience-section:last-child {
+  border-bottom: none;
+}
+
+.experience-section h4 {
+  margin: 0 0 12px;
+  color: #202b46;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.experience-section p {
+  margin: 0 0 10px;
+  line-height: 1.8;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.experience-section li {
+  margin: 0 0 10px 22px;
+  padding-left: 4px;
+  line-height: 1.75;
+  color: #475569;
+}
