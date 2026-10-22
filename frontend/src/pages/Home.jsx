@@ -3506,6 +3506,85 @@ function Home() {
           }
 
         }
+          /* Mobile responsive overflow fix */
+@media (max-width: 768px) {
+  .hero-container {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(32px, 8vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-buttons {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .hero-buttons button,
+  .hero-buttons a {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .stats-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 100%;
+  }
+
+  .stats-container > * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .stats-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+  @media (max-width: 768px) {
+  .stats-container {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 28px;
+  }
+
+  .placement-visual {
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-container {
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+}
+
+
+
 
       `}</style>
 

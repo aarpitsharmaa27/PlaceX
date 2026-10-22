@@ -3,7 +3,7 @@ import os
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-
+from app.routers.auth import router as auth_router
 from app.routers.companies import router as companies_router
 from app.routers.interview_experiences import router as interview_experiences_router
 from app.routers.interview_questions import router as interview_questions_router
@@ -36,6 +36,7 @@ app.add_middleware(
 )
 
 app.include_router(companies_router)
+app.include_router(auth_router)
 app.include_router(interview_experiences_router)
 app.include_router(interview_questions_router)
 app.include_router(ai_assistant_router)

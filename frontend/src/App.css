@@ -11537,3 +11537,708 @@ CSS
   line-height: 1.75;
   color: #475569;
 }
+
+/* Fix navbar login button */
+.navbar .login-btn {
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.navbar .login-btn,
+.navbar .login-btn:visited,
+.navbar .login-btn:hover,
+.navbar .login-btn:focus {
+  text-decoration: none !important;
+}
+
+.navbar .login-btn a {
+  text-decoration: none;
+}
+
+/* Keep navbar items vertically aligned */
+.navbar .navbar-inner {
+  align-items: center;
+}
+
+
+/* Place X authenticated user navigation */
+.placex-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.placex-user-name {
+  color: #142653;
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+button.login-btn {
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.mobile-menu .placex-user-name {
+  display: block;
+  padding: 10px 16px;
+}
+
+.placex-profile-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dbe5ff;
+  border-radius: 50%;
+  background: #eef3ff;
+  cursor: pointer;
+}
+
+.placex-profile-avatar {
+  color: #175cff;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.placex-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.placex-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+
+.placex-greeting-title {
+  color: #172554;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.placex-greeting-subtitle {
+  color: #64748b;
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .placex-user-greeting {
+    display: none;
+  }
+}
+
+/* Navbar user greeting alignment */
+.placex-user-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-left: 24px;
+  flex-shrink: 0;
+}
+
+.placex-user-greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  min-width: 112px;
+  line-height: 1.3;
+}
+
+.placex-greeting-title {
+  display: block;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.placex-greeting-subtitle {
+  display: block;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .placex-user-actions {
+    gap: 10px;
+    margin-left: 12px;
+  }
+
+  .placex-user-greeting {
+    min-width: 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .placex-user-greeting {
+    display: none;
+  }
+}
+
+
+/* PlaceX navbar greeting - polished layout */
+.placex-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: 28px;
+  flex-shrink: 0;
+}
+
+.placex-user-greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 5px;
+  min-width: 110px;
+  padding: 2px 0;
+  line-height: 1.25;
+}
+
+.placex-greeting-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.placex-greeting-subtitle {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.placex-user-actions .login-btn {
+  flex-shrink: 0;
+  margin-left: 0;
+}
+
+@media (max-width: 1100px) {
+  .placex-user-actions {
+    gap: 12px;
+    margin-left: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .placex-user-greeting {
+    display: none;
+  }
+}
+
+
+/* User profile greeting box */
+.placex-user-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-left: 24px;
+  flex-shrink: 0;
+}
+
+.placex-user-greeting {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #eff8ff;
+  border-radius: 14px;
+}
+
+.placex-user-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0866f5;
+  background: #d8efff;
+  flex-shrink: 0;
+}
+
+.placex-greeting-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.placex-greeting-title {
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #10234f;
+}
+
+.placex-greeting-subtitle {
+  font-size: 11px;
+  line-height: 1.2;
+  color: #64748b;
+}
+
+.placex-user-divider {
+  width: 1px;
+  height: 28px;
+  background: #cbd5e1;
+}
+
+.placex-user-actions .login-btn {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .placex-user-actions {
+    gap: 10px;
+    margin-left: 0;
+  }
+
+  .placex-user-greeting {
+    display: none;
+  }
+
+  .placex-user-divider {
+    display: none;
+  }
+}
+
+/* FIX: Keep user greeting horizontal in navbar */
+.navbar-inner {
+  flex-wrap: nowrap;
+}
+
+.placex-user-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end;
+  gap: 18px;
+  margin-left: 24px;
+  flex-shrink: 0;
+}
+
+.placex-user-greeting {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 8px 14px;
+  min-width: 0;
+  background: #eff8ff;
+  border-radius: 14px;
+}
+
+.placex-user-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d8efff;
+  color: #0866f5;
+}
+
+.placex-greeting-text {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.placex-greeting-title,
+.placex-greeting-subtitle {
+  display: block;
+  white-space: nowrap;
+}
+
+.placex-user-divider {
+  display: block;
+  width: 1px;
+  height: 28px;
+  flex-shrink: 0;
+  background: #cbd5e1;
+}
+
+.placex-user-actions .login-btn {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .navbar-inner {
+    flex-wrap: wrap;
+  }
+
+  .placex-user-greeting,
+  .placex-user-divider {
+    display: none !important;
+  }
+}
+
+/* Interview experience: clean, readable formatting */
+.experience-text {
+  color: #334155;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.experience-text .experience-section-heading {
+  margin: 24px 0 10px;
+  padding: 0 0 8px;
+  color: #172554;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.experience-text .experience-section-heading:first-child {
+  margin-top: 0;
+}
+
+.experience-text .experience-formatted-paragraph {
+  margin: 0 0 14px;
+  color: #475569;
+  line-height: 1.85;
+}
+
+.experience-text .experience-formatted-list {
+  margin: 8px 0 18px;
+  padding-left: 28px;
+  color: #475569;
+}
+
+.experience-text ul.experience-formatted-list {
+  list-style-type: disc;
+}
+
+.experience-text ol.experience-formatted-list {
+  list-style-type: decimal;
+}
+
+.experience-text .experience-formatted-list li {
+  display: list-item;
+  margin: 0 0 8px;
+  padding-left: 5px;
+  line-height: 1.75;
+}
+
+.experience-text .experience-formatted-list li::marker {
+  color: #64748b;
+}
+
+@media (max-width: 600px) {
+  .experience-content {
+    padding: 20px 16px;
+  }
+
+  .experience-text {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .experience-text .experience-section-heading {
+    margin-top: 20px;
+    font-size: 16px;
+  }
+
+  .experience-text .experience-formatted-list {
+    padding-left: 24px;
+  }
+}
+
+
+/* Interview rounds: friendly empty state */
+.experience-rounds .no-rounds {
+  margin: 18px 0 24px;
+  padding: 28px 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #f8faff, #f0f5ff);
+  border: 1px solid #dbe7ff;
+  border-radius: 16px;
+}
+
+.experience-rounds .no-rounds-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 14px;
+  background: #e1ebff;
+  border-radius: 16px;
+  font-size: 27px;
+}
+
+.experience-rounds .no-rounds h4 {
+  margin: 0 0 9px;
+  color: #173b78;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.experience-rounds .no-rounds > p {
+  max-width: 480px;
+  margin: 0 auto;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.experience-rounds .no-rounds-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 540px;
+  margin: 20px auto 0;
+  padding: 13px 15px;
+  text-align: left;
+  color: #334155;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+@media (max-width: 600px) {
+  .experience-rounds .no-rounds {
+    padding: 22px 16px;
+  }
+
+  .experience-rounds .no-rounds h4 {
+    font-size: 16px;
+  }
+}
+
+/* Improved interview experience typography */
+.experience-content .experience-section-heading {
+  margin: 22px 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid #6366f1;
+  color: #1e293b;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.experience-content .experience-formatted-paragraph {
+  margin: 0 0 14px;
+  color: #475569;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.experience-content .experience-formatted-list {
+  margin: 4px 0 18px;
+  padding-left: 25px;
+  color: #475569;
+}
+
+.experience-content .experience-formatted-list li {
+  margin-bottom: 9px;
+  padding-left: 4px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.experience-rounds .no-rounds {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px 20px;
+  border: 1px solid #e3e8f2;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f8faff, #f2f6fc);
+  text-align: center;
+  color: #64748b;
+}
+
+.experience-rounds .no-rounds-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #e8eefb;
+  font-size: 22px;
+}
+
+.experience-rounds .no-rounds h4 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 16px;
+}
+
+.experience-rounds .no-rounds p {
+  max-width: 560px;
+  margin: 0;
+  line-height: 1.65;
+  font-size: 14px;
+}
+
+.experience-rounds .no-rounds-tip {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  max-width: 600px;
+  margin-top: 4px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #fff;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .experience-content .experience-section-heading {
+    font-size: 16px;
+  }
+
+  .experience-content .experience-formatted-paragraph {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .experience-rounds .no-rounds {
+    padding: 20px 14px;
+  }
+
+  .experience-rounds .no-rounds-tip {
+    font-size: 12px;
+  }
+}
+
+/* PlaceX profile avatar and dropdown */
+.profile-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+}
+
+.profile-avatar {
+  width: 44px;
+  height: 44px;
+  border: 2px solid #dbeafe;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #06b6d4, #4f46e5, #7c3aed);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-avatar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(79, 70, 229, 0.35);
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1000;
+  width: 220px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.18);
+}
+
+.profile-dropdown-name {
+  color: #0f172a;
+  font-size: 16px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.profile-dropdown-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 7px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.profile-online-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px #d1fae5;
+}
+
+.profile-logout {
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: #fff1f2;
+  color: #be123c;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.profile-logout:hover {
+  background: #ffe4e6;
+}
+
+.desktop-login-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: #075bff;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (max-width: 768px) {
+  .profile-menu {
+    margin: 8px 0;
+  }
+
+  .profile-dropdown {
+    right: 0;
+  }
+}

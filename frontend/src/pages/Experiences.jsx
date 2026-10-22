@@ -1037,86 +1037,144 @@ function Experiences() {
                   </div>
 
                   {/* FULL EXPERIENCE */}
-
-                  
-{/* FULL EXPERIENCE */}
 <div className="experience-content">
   <h3>📝 Interview Experience</h3>
 
   <div className="experience-text">
     {experience.experience_text ? (
-      experience.experience_text
-        // Split on blank lines to keep sections readable
-        .split(/\n\s*\n/)
-        .map((section, sectionIndex) => {
-          const lines = section
-            .split("\n")
-            .map((line) => line.trim())
-            .filter(Boolean);
+      (() => {
+        const text = String(experience.experience_text)
+          .replace(/\r\n?/g, "\n")
+          .replace(/[ \t]+/g, " ")
+          .trim();
 
-          if (!lines.length) return null;
+        const headingPattern =
+          /^(introduction|overview|selection process|myth busters|conclusion|coding round|technical interview|technical round|technical\/codepair round(?:\s+\d+)?|hr round|hr interview|interview experience|interview process|final thoughts|tips|preparation|preparation tips|advice|round\s*(?:\d+|[a-z]+)|online assessment|oa round|aptitude round|project discussion|questions asked|key takeaways|result|verdict|difficulty level|about the interview|interview questions|resources|suggestions)\s*:?\s*$/i;
 
-          const headingPattern =
-            /^(introduction|selection process|myth busters|conclusion|coding round|technical interview|hr round|round \d+|interview experience)$/i;
+        const inlineHeadingPattern =
+          /^(Introduction|Overview|Selection Process|Myth Busters|Conclusion|Technical Interview|Technical Round|Technical\/CodePair Round(?:\s+\d+)?|Coding Round|HR Round|HR Interview|Preparation(?: Tips)?|Advice|Tips|Questions Asked|Final Thoughts|Key Takeaways|Interview Process|Interview Questions|Project Discussion|Online Assessment|OA Round|Aptitude Round|Result|Verdict|Difficulty Level|Resources|Suggestions)\s*:\s*(.+)$/i;
 
-          const maskIdentity = (text) =>
-            text
-              .replace(
-                /\b(?:IIT|NIT|IIIT)\s+[A-Z][A-Za-z-]*(?:\s+[A-Z][A-Za-z-]*)*/g,
-                "[University hidden]"
-              )
-              .replace(
-                /\b(?:at|from|in)\s+[A-Z][a-z]+\s+[A-Z][a-z]+\b/g,
-                (match) => {
-                  if (/^(at|from|in)\s+(the|my|one|some)\b/i.test(match)) {
-                    return match;
-                  }
-                  return "[Identity hidden]";
-                }
-              );
+        const isHeading = (line) => headingPattern.test(line.trim());
+        const isBullet = (line) => /^[-•*▪◦‣]\s+/.test(line.trim());
+        const isNumbered = (line) => /^\d+[.)]\s+/.test(line.trim());
 
-          const isHeading = (line) =>
-            headingPattern.test(line.replace(/:$/, ""));
+        const maskIdentity = (value) =>
+          value
+            .replace(
+              /\b(?:IIT|NIT|IIIT)\s+[A-Z][A-Za-z-]*(?:\s+[A-Z][A-Za-z-]*)*/g,
+              "[University hidden]"
+            )
+            .replace(
+              /\b(?:at|from|in)\s+[A-Z][a-z]+\s+[A-Z][a-z]+\b/g,
+              (match) =>
+                /^(at|from|in)\s+(the|my|one|some)\b/i.test(match)
+                  ? match
+                  : "[Identity hidden]"
+            );
 
-          const isBullet = (line) =>
-            /^([-•*]|\d+[.)])\s+/.test(line);
+        const lines = text
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
+
+        const blocks = [];
+        let paragraph = [];
+        let list = [];
+        let listType = null;
+
+        const flushParagraph = () => {
+          if (!paragraph.length) return;
+          blocks.push({ type: "paragraph", text: paragraph.join(" ") });
+          paragraph = [];
+        };
+
+        const flushList = () => {
+          if (!list.length) return;
+          blocks.push({ type: listType, items: [...list] });
+          list = [];
+          listType = null;
+        };
+
+        const addListItem = (line) => {
+          const nextType = isNumbered(line) ? "ordered" : "unordered";
+          if (listType && listType !== nextType) flushList();
+          listType = nextType;
+          list.push(line.replace(/^([-•*▪◦‣]|\d+[.)])\s+/, ""));
+        };
+
+        lines.forEach((originalLine) => {
+          let line = originalLine;
+
+          // Split common section headings embedded in a line.
+          const inlineHeading = line.match(inlineHeadingPattern);
+          if (inlineHeading) {
+            flushParagraph();
+            flushList();
+            blocks.push({ type: "heading", text: inlineHeading[1] });
+            line = inlineHeading[2].trim();
+            if (!line) return;
+          }
+
+          if (isHeading(line)) {
+            flushParagraph();
+            flushList();
+            blocks.push({ type: "heading", text: line.replace(/:\s*$/, "") });
+            return;
+          }
+
+          if (isBullet(line) || isNumbered(line)) {
+            flushParagraph();
+            addListItem(line);
+            return;
+          }
+
+          flushList();
+
+          // Recognize section labels followed by text without a colon.
+          const shortLabel = line.match(
+            /^(Introduction|Selection Process|Conclusion|Technical Interview|Technical Round|Coding Round|HR Round|HR Interview|Preparation|Advice|Tips|Questions Asked|Final Thoughts|Key Takeaways)\s*[-–—]\s*(.+)$/i
+          );
+
+          if (shortLabel) {
+            flushParagraph();
+            blocks.push({ type: "heading", text: shortLabel[1] });
+            paragraph.push(shortLabel[2]);
+            return;
+          }
+
+          paragraph.push(line);
+        });
+
+        flushParagraph();
+        flushList();
+
+        return blocks.map((block, index) => {
+          if (block.type === "heading") {
+            return (
+              <h4 className="experience-section-heading" key={index}>
+                {maskIdentity(block.text)}
+              </h4>
+            );
+          }
+
+          if (block.type === "unordered" || block.type === "ordered") {
+            const ListTag = block.type === "ordered" ? "ol" : "ul";
+            return (
+              <ListTag className="experience-formatted-list" key={index}>
+                {block.items.map((item, itemIndex) => (
+                  <li key={itemIndex}>{maskIdentity(item)}</li>
+                ))}
+              </ListTag>
+            );
+          }
 
           return (
-            <section
-              className="experience-section"
-              key={sectionIndex}
-            >
-              {isHeading(lines[0]) ? (
-                <>
-                  <h4>{lines[0].replace(/:$/, "")}</h4>
-                  {lines.slice(1).map((line, index) =>
-                    isBullet(line) ? (
-                      <li key={index}>
-                        {maskIdentity(
-                          line.replace(/^([-•*]|\d+[.)])\s+/, "")
-                        )}
-                      </li>
-                    ) : (
-                      <p key={index}>{maskIdentity(line)}</p>
-                    )
-                  )}
-                </>
-              ) : (
-                lines.map((line, index) =>
-                  isBullet(line) ? (
-                    <li key={index}>
-                      {maskIdentity(
-                        line.replace(/^([-•*]|\d+[.)])\s+/, "")
-                      )}
-                    </li>
-                  ) : (
-                    <p key={index}>{maskIdentity(line)}</p>
-                  )
-                )
-              )}
-            </section>
+            <p className="experience-formatted-paragraph" key={index}>
+              {maskIdentity(block.text)}
+            </p>
           );
-        })
+        });
+      })()
     ) : (
       <p>No experience details available.</p>
     )}
@@ -1124,7 +1182,7 @@ function Experiences() {
 </div>
 
 
-                  {/* FOOTER */}
+{/* FOOTER */}
 
                   <div className="experience-card-footer">
 
