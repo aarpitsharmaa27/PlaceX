@@ -165,15 +165,7 @@ function Navigation() {
       </div>
     )}
   </div>
-) : (
-  <Link
-    to="/login"
-    className="desktop-login-btn"
-    onClick={closeMenu}
-  >
-    Login
-  </Link>
-)}
+) : null}
 
         </div>
 
