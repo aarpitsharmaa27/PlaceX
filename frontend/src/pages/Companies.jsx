@@ -143,7 +143,7 @@ function Companies() {
         <div className="companies-loading">
           <div className="loading-spinner" />
           <h2>Loading companies...</h2>
-          <p>Fetching the PlaceX company directory.</p>
+          <p>Fetching the ZORVA company directory.</p>
         </div>
       </main>
     );
@@ -166,7 +166,7 @@ function Companies() {
     <main className="companies-page">
       <section className="companies-header">
         <div className="companies-header-content">
-          <span className="section-label">PLACEX · COMPANY DIRECTORY</span>
+          <span className="section-label">ZORVA · COMPANY DIRECTORY</span>
           <h1>
             Explore <span>Companies.</span>
           </h1>
@@ -294,7 +294,7 @@ function Companies() {
                     </p>
                     <p className="company-description">
                       {company.description?.trim() ||
-                        "Explore this company's placement history and interview preparation resources on PlaceX."}
+                        "Explore this company's placement history and interview preparation resources on ZORVA."}
                     </p>
                   </div>
 

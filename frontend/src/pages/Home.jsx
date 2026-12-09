@@ -88,7 +88,7 @@ function Home() {
           <div className="hero-content">
 
             <div className="hero-badge">
-              🎯 PLACE X — YOUR PLACEMENT COMPANION
+              🎯 ZORVA — YOUR PLACEMENT COMPANION
             </div>
 
             <h1>

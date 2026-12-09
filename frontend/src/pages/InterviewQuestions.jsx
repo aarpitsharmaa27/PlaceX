@@ -261,7 +261,7 @@ function InterviewQuestions() {
           <div className="questions-hero-copy">
             <span className="questions-eyebrow">
               <span className="questions-eyebrow-dot" />
-              PLACEX / INTERVIEW PREPARATION
+              ZORVA / INTERVIEW PREPARATION
             </span>
 
             <h1>

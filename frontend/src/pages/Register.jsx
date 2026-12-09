@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
+import ZorvaLogo from "../ZorvaLogo";
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 
@@ -75,7 +76,7 @@ export default function Register() {
 
       if (error instanceof TypeError) {
         setMessage(
-          "Cannot connect to Place X server. Please check that the backend is running."
+          "Cannot connect to ZORVA server. Please check that the backend is running."
         );
       } else {
         setMessage(error.message || "Something went wrong. Please try again.");
@@ -88,11 +89,8 @@ export default function Register() {
   return (
     <main className="placex-auth-page">
       <section className="placex-auth-card">
-        <Link to="/" className="placex-auth-logo">
-          <span className="placex-logo-mark">X</span>
-          <span>
-            Place<span className="placex-logo-blue">X</span>
-          </span>
+        <Link to="/" className="placex-auth-logo" aria-label="ZORVA home">
+          <ZorvaLogo tagline={false} />
         </Link>
 
         <div className="placex-auth-heading">
@@ -100,7 +98,7 @@ export default function Register() {
             START YOUR PLACEMENT JOURNEY
           </span>
           <h1>Create your account</h1>
-          <p>Join Place X and prepare for your next opportunity.</p>
+          <p>Join ZORVA and prepare for your next opportunity.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="placex-auth-form">

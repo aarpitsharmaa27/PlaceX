@@ -178,7 +178,7 @@ function CompanyDetails() {
             <h1>{company.name}</h1>
             <p>
               Explore company information, previous interview questions,
-              and placement experiences collected in PlaceX.
+              and placement experiences collected in ZORVA.
             </p>
           </div>
         </section>
@@ -233,7 +233,7 @@ function CompanyDetails() {
           <div className="details-section-heading">
             <span className="details-eyebrow">AT A GLANCE</span>
             <h2>Company information</h2>
-            <p>Key details available in the current PlaceX dataset.</p>
+            <p>Key details available in the current ZORVA dataset.</p>
           </div>
 
           <div className="company-info-grid">

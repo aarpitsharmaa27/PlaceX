@@ -79,7 +79,7 @@ function Dashboard() {
     <main className="dashboard-page">
       <section className="dashboard-welcome">
         <div>
-          <span className="dashboard-eyebrow">PLACEX • YOUR CAREER SPACE</span>
+          <span className="dashboard-eyebrow">ZORVA • YOUR CAREER SPACE</span>
           <h1>Your preparation starts here.</h1>
           <p>
             Explore companies, learn from interview experiences, and get ready
@@ -170,7 +170,7 @@ function Dashboard() {
           <div>
             <span className="dashboard-eyebrow">KEEP LEARNING</span>
             <h2>Recent interview experiences</h2>
-            <p>Explore the latest entries available on PlaceX.</p>
+            <p>Explore the latest entries available on ZORVA.</p>
           </div>
           <Link to="/experiences" className="dashboard-view-all">
             View all →

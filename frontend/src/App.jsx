@@ -9,9 +9,9 @@ import {
   useNavigate,
 } from "react-router-dom";
 
-import logo from "./assets/placex-logo.png";
-import Dashboard from "./pages/Dashboard";
+import ZorvaLogo from "./ZorvaLogo";
 
+import Dashboard from "./pages/Dashboard";
 import Home from "./pages/Home";
 import Companies from "./pages/Companies";
 import InterviewQuestions from "./pages/InterviewQuestions";
@@ -65,6 +65,7 @@ function Navigation() {
     sessionStorage.removeItem("placex_user");
 
     setUser(null);
+    setProfileOpen(false);
     closeMenu();
 
     navigate("/login", { replace: true });
@@ -94,103 +95,87 @@ function Navigation() {
     return location.pathname === path;
   };
 
+  const renderLinks = () => (
+    <>
+      {navLinks.map((item) => (
+        <Link
+          key={item.to}
+          to={item.to}
+          onClick={closeMenu}
+          className={isActiveLink(item.to) ? "active-nav-link" : ""}
+        >
+          {item.label}
+        </Link>
+      ))}
+
+      <a href="/#faq" onClick={closeMenu}>
+        FAQ
+      </a>
+    </>
+  );
+
+  const renderProfile = () => (
+    <div className="profile-menu">
+      <button
+        type="button"
+        className="profile-avatar"
+        onClick={() => setProfileOpen((open) => !open)}
+        aria-label="Open profile menu"
+        aria-expanded={profileOpen}
+      >
+        {(user?.name || "A").trim().charAt(0).toUpperCase()}
+      </button>
+
+      {profileOpen && (
+        <div className="profile-dropdown">
+          <div className="profile-dropdown-name">
+            {user?.name || "Welcome"}
+          </div>
+
+          <div className="profile-dropdown-status">
+            <span className="profile-online-dot" />
+            Logged in
+          </div>
+
+          <button
+            type="button"
+            className="profile-logout"
+            onClick={handleLogout}
+          >
+            Logout
+          </button>
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <nav className="navbar">
       <div className="navbar-inner">
-        {/* PlaceX Logo */}
         <Link
           to="/"
           className="logo-link"
           onClick={closeMenu}
+          aria-label="ZORVA Home"
         >
-          <img
-            src={logo}
-            alt="PlaceX"
-            className="logo"
-          />
+          <ZorvaLogo tagline />
         </Link>
 
-        {/* Desktop Navigation Links */}
         <div className="nav-links">
-          {navLinks.map((item) => (
+          {renderLinks()}
+          {user ? (
+            renderProfile()
+          ) : (
             <Link
-              key={item.to}
-              to={item.to}
+              to="/login"
+              className="login-btn"
               onClick={closeMenu}
-              className={
-                isActiveLink(item.to)
-                  ? "active-nav-link"
-                  : ""
-              }
             >
-              {item.label}
+              Login
             </Link>
-          ))}
-
-          <a href="/#faq" onClick={closeMenu}>
-            FAQ
-          </a>
-
-{user ? (
-  <div className="profile-menu">
-    <button
-      type="button"
-      className="profile-avatar"
-      onClick={() => setProfileOpen((open) => !open)}
-      aria-label="Open profile menu"
-      aria-expanded={profileOpen}
-    >
-      {(user.name || "A").trim().charAt(0).toUpperCase()}
-    </button>
-
-    {profileOpen && (
-      <div className="profile-dropdown">
-        <div className="profile-dropdown-name">
-          {user.name || "Arpit"}
-        </div>
-        <div className="profile-dropdown-status">
-          <span className="profile-online-dot" />
-          Logged in
-        </div>
-        <button
-          type="button"
-          className="profile-logout"
-          onClick={() => {
-            setProfileOpen(false);
-            handleLogout();
-          }}
-        >
-          Logout
-        </button>
-      </div>
-    )}
-  </div>
-) : null}
-
+          )}
         </div>
 
-        
-        {/* Logged-in User Section */}
-        {user ? (
-          <div className="placex-user-actions">
-            
-
-            <span className="placex-user-divider" />
-          </div>
-        ) : (
-          <Link
-            to="/login"
-            className="login-btn"
-            onClick={closeMenu}
-          >
-            Login
-          </Link>
-        )}
-
-        {/* Mobile Menu Toggle */}
-
-
-        {/* Mobile Menu Toggle */}
         <button
           className="menu-btn"
           type="button"
@@ -202,67 +187,17 @@ function Navigation() {
         </button>
       </div>
 
-      {/* Mobile Navigation Menu */}
       {menuOpen && (
         <div className="mobile-menu">
-          {navLinks.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              onClick={closeMenu}
-              className={
-                isActiveLink(item.to)
-                  ? "active-nav-link"
-                  : ""
-              }
-            >
-              {item.label}
+          {renderLinks()}
+
+          {user ? (
+            renderProfile()
+          ) : (
+            <Link to="/login" onClick={closeMenu}>
+              Login
             </Link>
-          ))}
-
-          <a href="/#faq" onClick={closeMenu}>
-            FAQ
-          </a>
-
-          
-{user ? (
-  <div className="profile-menu">
-    <button
-      type="button"
-      className="profile-avatar"
-      onClick={() => setProfileOpen((open) => !open)}
-      aria-label="Open profile menu"
-      aria-expanded={profileOpen}
-    >
-      {(user.name || "A").trim().charAt(0).toUpperCase()}
-    </button>
-
-    {profileOpen && (
-      <div className="profile-dropdown">
-        <div className="profile-dropdown-name">
-          Hi, {user.name || "there"}
-        </div>
-
-        <div className="profile-dropdown-status">
-          <span className="profile-online-dot" />
-          Logged in
-        </div>
-
-        <button
-          type="button"
-          className="profile-logout"
-          onClick={() => {
-            setProfileOpen(false);
-            handleLogout();
-          }}
-        >
-          Logout
-        </button>
-      </div>
-    )}
-  </div>
-) : null}
-
+          )}
         </div>
       )}
     </nav>
@@ -277,31 +212,12 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/dashboard" element={<Dashboard />} />
-
         <Route path="/register" element={<Register />} />
-
         <Route path="/companies" element={<Companies />} />
-
-        <Route
-          path="/companies/:id"
-          element={<CompanyDetails />}
-        />
-
-        <Route
-          path="/questions"
-          element={<InterviewQuestions />}
-        />
-
-        <Route
-          path="/experiences"
-          element={<Experiences />}
-        />
-
-        <Route
-          path="/ai-assistant"
-          element={<AIAssistant />}
-        />
-
+        <Route path="/companies/:id" element={<CompanyDetails />} />
+        <Route path="/questions" element={<InterviewQuestions />} />
+        <Route path="/experiences" element={<Experiences />} />
+        <Route path="/ai-assistant" element={<AIAssistant />} />
         <Route path="/login" element={<Login />} />
       </Routes>
     </BrowserRouter>

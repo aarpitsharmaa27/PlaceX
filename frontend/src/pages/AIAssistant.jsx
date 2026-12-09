@@ -140,7 +140,7 @@ function AIAssistant() {
           <div className="ai-heading">
             <div className="ai-avatar">✦</div>
             <div>
-              <p className="ai-eyebrow">PLACEX INTELLIGENCE</p>
+              <p className="ai-eyebrow">ZORVA INTELLIGENCE</p>
               <h1>AI Placement Assistant</h1>
               <p className="ai-subtitle">
                 Your friendly partner for placement preparation.
@@ -171,7 +171,7 @@ function AIAssistant() {
               <p>
                 Ask me anything about placement preparation. I can help you
                 plan your studies, practise interview questions and explore
-                the information available in PlaceX.
+                the information available in ZORVA.
               </p>
 
               <h3 className="ai-suggestion-heading">Try asking me</h3>
@@ -205,7 +205,7 @@ function AIAssistant() {
 
               <div className="ai-message-content">
                 <div className="ai-message-label">
-                  {item.role === "user" ? "You" : "PlaceX AI"}
+                  {item.role === "user" ? "You" : "ZORVA AI"}
                 </div>
 
                 <div className="ai-answer">
@@ -216,7 +216,7 @@ function AIAssistant() {
 
                 {item.role === "assistant" && item.sources?.length > 0 && (
                   <details className="ai-sources">
-                    <summary>Sources from PlaceX database ({item.sources.length})</summary>
+                    <summary>Sources from ZORVA database ({item.sources.length})</summary>
                     <ul>
                       {item.sources.map((source, sourceIndex) => (
                         <li key={`${sourceIndex}-${source}`}>{source}</li>
@@ -239,7 +239,7 @@ function AIAssistant() {
             <div className="ai-loading">
               <span className="ai-loading-icon">✦</span>
               <div>
-                <strong>PlaceX AI is thinking...</strong>
+                <strong>ZORVA AI is thinking...</strong>
                 <div className="ai-loading-dots">
                   <span />
                   <span />
@@ -265,7 +265,7 @@ function AIAssistant() {
 
         <form className="ai-composer" onSubmit={handleSubmit}>
           <label className="ai-input-label" htmlFor="ai-message">
-            Message PlaceX AI
+            Message ZORVA AI
           </label>
 
           <textarea

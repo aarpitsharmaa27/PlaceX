@@ -1,0 +1,44 @@
+cd ~/Documents/PlaceX/frontend
+
+python - <<'PY'
+from pathlib import Path
+
+files = {
+    "src/pages/InterviewQuestions.jsx": {
+        "ZORVA / INTERVIEW PREPARATION": "ZORVA / INTERVIEW PREPARATION",
+    },
+    "src/pages/Dashboard.jsx": {
+        "PLACEX • YOUR CAREER SPACE": "ZORVA • YOUR CAREER SPACE",
+        "PlaceX": "ZORVA",
+    },
+    "src/pages/Companies.jsx": {
+        "PlaceX": "ZORVA",
+        "PLACEX": "ZORVA",
+    },
+    "src/pages/AIAssistant.jsx": {
+        "PLACEX INTELLIGENCE": "ZORVA INTELLIGENCE",
+        "PlaceX AI": "ZORVA AI",
+        "PlaceX": "ZORVA",
+    },
+}
+
+for filename, replacements in files.items():
+    path = Path(filename)
+    if not path.exists():
+        print(f"SKIPPED (file not found): {filename}")
+        continue
+
+    text = path.read_text()
+    original = text
+
+    for old, new in replacements.items():
+        text = text.replace(old, new)
+
+    if text != original:
+        path.write_text(text)
+        print(f"UPDATED: {filename}")
+    else:
+        print(f"No matching text found: {filename}")
+
+print("\nDone! Browser refresh karke check karo.")
+PY

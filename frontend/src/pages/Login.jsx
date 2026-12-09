@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
+import ZorvaLogo from "../ZorvaLogo";
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 
@@ -64,7 +65,7 @@ export default function Login() {
 
       if (error instanceof TypeError) {
         setMessage(
-          "Cannot connect to Place X server. Please check that the backend is running."
+          "Cannot connect to ZORVA server. Please check that the backend is running."
         );
       } else {
         setMessage(error.message || "Something went wrong. Please try again.");
@@ -77,11 +78,8 @@ export default function Login() {
   return (
     <main className="placex-auth-page">
       <section className="placex-auth-card">
-        <Link to="/" className="placex-auth-logo">
-          <span className="placex-logo-mark">X</span>
-          <span>
-            Place<span className="placex-logo-blue">X</span>
-          </span>
+        <Link to="/" className="placex-auth-logo" aria-label="ZORVA home">
+          <ZorvaLogo tagline={false} />
         </Link>
 
         <div className="placex-auth-heading">
@@ -91,7 +89,7 @@ export default function Login() {
 
           <h1>Welcome back!</h1>
 
-          <p>Sign in to continue your Place X journey.</p>
+          <p>Sign in to continue your ZORVA journey.</p>
         </div>
 
         <form onSubmit={handleSubmit} className="placex-auth-form">
@@ -169,7 +167,7 @@ export default function Login() {
         </div>
 
         <p className="placex-auth-footer">
-          New to Place X?{" "}
+          New to ZORVA?{" "}
           <Link to="/register">Create an account</Link>
         </p>
 

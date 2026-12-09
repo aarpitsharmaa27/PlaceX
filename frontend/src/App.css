@@ -4330,7 +4330,7 @@ a {
   }
 }
 
-
+  
 @keyframes placexRing {
   0%,
   100% {
@@ -12242,3 +12242,973 @@ button.login-btn {
     right: 0;
   }
 }
+
+
+/* ZORVA BRAND THEME */
+:root {
+  --zorva-blue: #075bff;
+  --zorva-cyan: #00c9f2;
+  --zorva-purple: #713cff;
+  --zorva-ink: #101638;
+  --zorva-page: #f4f7fc;
+  --zorva-radius: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  color: #ffffff;
+  background: #713cff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--zorva-cyan);
+  outline-offset: 3px;
+}
+
+
+
+/* ZORVA MIDNIGHT THEME V2 */
+:root {
+  --zorva-navy: #0B1026;
+  --zorva-blue: #2563EB;
+  --zorva-cyan: #22D3EE;
+  --zorva-purple: #7040FF;
+  --zorva-page: #F4F7FC;
+  --zorva-text: #101638;
+  --zorva-muted: #64748B;
+  --zorva-border: #DCE5F3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--zorva-page);
+  color: var(--zorva-text);
+}
+
+::selection {
+  background: var(--zorva-blue);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--zorva-cyan);
+  outline-offset: 3px;
+}
+
+button,
+[role="button"] {
+  transition: background-color 180ms ease,
+              border-color 180ms ease,
+              box-shadow 180ms ease,
+              transform 180ms ease;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--zorva-cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* ZORVA FINAL PREMIUM POLISH */
+:root {
+  --zorva-navy: #0b1026;
+  --zorva-blue: #2563eb;
+  --zorva-cyan: #22d3ee;
+  --zorva-purple: #7040ff;
+  --zorva-page: #f4f7fc;
+  --zorva-text: #101638;
+  --zorva-muted: #64748b;
+  --zorva-border: #dce5f3;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--zorva-page);
+  color: var(--zorva-text);
+}
+
+::selection {
+  background: var(--zorva-blue);
+  color: white;
+}
+
+a, button, input, select, textarea {
+  transition: color .18s ease, background-color .18s ease,
+              border-color .18s ease, box-shadow .18s ease;
+}
+
+a:focus-visible, button:focus-visible,
+input:focus-visible, select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--zorva-cyan);
+  outline-offset: 3px;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ===== ZORVA GLOBAL PREMIUM THEME ===== */
+:root {
+  --zorva-navy: #0b1026;
+  --zorva-blue: #2563eb;
+  --zorva-purple: #7040ff;
+  --zorva-cyan: #22d3ee;
+  --zorva-text: #17213d;
+  --zorva-muted: #64748b;
+  --zorva-border: #e3e9f5;
+  --zorva-page: #f5f7fc;
+}
+
+body {
+  background: var(--zorva-page);
+  color: var(--zorva-text);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+button, a, input, select, textarea {
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+button:not(:disabled):hover {
+  filter: brightness(1.035);
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--zorva-blue) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, .12) !important;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(34, 211, 238, .75);
+  outline-offset: 3px;
+}
+
+/* Consistent rounded surfaces across application pages */
+[class*="dashboard"] [class*="card"],
+[class*="Dashboard"] [class*="card"],
+[class*="company"] [class*="card"],
+[class*="Company"] [class*="card"],
+[class*="interview"] [class*="card"],
+[class*="Interview"] [class*="card"],
+[class*="assistant"] [class*="card"],
+[class*="Assistant"] [class*="card"] {
+  border-color: var(--zorva-border);
+  border-radius: 16px;
+}
+
+/* Consistent brand gradients for common primary buttons */
+button[class*="primary"],
+a[class*="primary"],
+button[class*="Primary"],
+a[class*="Primary"] {
+  border-color: transparent;
+}
+
+/* Clean page typography and responsive spacing */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+img, svg {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  input, select, textarea {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+/* ===== END ZORVA GLOBAL PREMIUM THEME ===== */
+
+
+
+/* ZORVA SUBMISSION THEME FINISH */
+:root {
+  --zorva-brand-blue: #2563eb;
+  --zorva-brand-purple: #7040ff;
+  --zorva-brand-cyan: #22d3ee;
+}
+body {
+  background-color: #f4f7fc;
+}
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible, a:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 3px;
+}
+
+
+/* ZORVA REFERENCE DARK NAVBAR */
+.navbar {
+  background: rgba(4,5,20,.97) !important;
+  color: #f8faff !important;
+  border-bottom: 1px solid rgba(112,64,255,.23) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.22) !important;
+  backdrop-filter: blur(18px);
+}
+.navbar-inner { background: transparent !important; }
+.navbar .logo-link { filter: drop-shadow(0 0 8px rgba(112,64,255,.22)); }
+.navbar .nav-links a,
+.navbar .nav-links button {
+  color: #d9d9f0;
+}
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active-nav-link {
+  color: #f05bff !important;
+}
+.navbar .nav-links a.active-nav-link::after {
+  background: linear-gradient(90deg,#713cff,#ed3dff) !important;
+  box-shadow: 0 0 10px rgba(210,45,255,.65);
+}
+.navbar .logo-link svg {
+  filter: drop-shadow(0 0 7px rgba(96,65,255,.48));
+}
+/* END ZORVA REFERENCE DARK NAVBAR */
+
+
+/* ZORVA LOGO CONTRAST POLISH */
+.navbar {
+  background: rgba(15,18,43,.97) !important;
+  border-bottom: 1px solid rgba(167,139,250,.22) !important;
+}
+.navbar .logo-link {
+  color: #ffffff !important;
+  filter: drop-shadow(0 0 8px rgba(124,58,237,.24));
+}
+.navbar .logo-link > div,
+.navbar .logo-link > div > div:first-child {
+  color: #ffffff !important;
+}
+.navbar .logo-link > div > div:last-child {
+  color: #c8c9ed !important;
+}
+.navbar .nav-links a,
+.navbar .nav-links button {
+  color: #e4e7fb !important;
+}
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active-nav-link {
+  color: #e879f9 !important;
+}
+/* END ZORVA LOGO CONTRAST POLISH */
+
+/* ZORVA LIGHT INDIGO + LAVENDER BRAND FINISH */
+.navbar {
+  background: rgba(28, 25, 66, 0.97) !important;
+  border-bottom: 1px solid rgba(196, 181, 253, 0.25) !important;
+}
+
+.navbar .logo-link,
+.navbar .logo-link * {
+  color: #ffffff !important;
+}
+
+.navbar .logo-link > div > div:last-child {
+  color: #d8d5ff !important;
+}
+
+.navbar .nav-links a,
+.navbar .nav-links button {
+  color: #f0edff !important;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active-nav-link {
+  color: #f0abfc !important;
+}
+
+.navbar button {
+  background: linear-gradient(110deg, #635bff, #9333ea 60%, #d946ef) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(221, 214, 254, 0.3) !important;
+  box-shadow: 0 5px 20px rgba(147, 51, 234, 0.25) !important;
+}
+
+.home-page {
+  background: #171633 !important;
+}
+
+.hero-section {
+  background:
+    radial-gradient(ellipse at 90% 18%, rgba(192, 132, 252, 0.30), transparent 38%),
+    radial-gradient(ellipse at 70% 85%, rgba(99, 102, 241, 0.24), transparent 44%),
+    linear-gradient(115deg, #1c2048 0%, #292052 54%, #45205e 100%) !important;
+}
+
+.journey-board {
+  background: linear-gradient(145deg, #292653, #34245a) !important;
+  border-color: rgba(196, 181, 253, 0.48) !important;
+  box-shadow: 0 18px 48px rgba(15, 12, 48, 0.22) !important;
+}
+
+.journey-header,
+.journey-insight,
+.journey-step {
+  background: rgba(83, 65, 133, 0.42) !important;
+  border-color: rgba(221, 214, 254, 0.20) !important;
+}
+
+.floating-info-card {
+  background: #29234e !important;
+  border-color: rgba(216, 180, 254, 0.48) !important;
+}
+
+.features-section,
+.support-section,
+.faq-section,
+.cta-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(129, 140, 248, 0.14), transparent 58%),
+    #171832 !important;
+}
+
+.feature-card,
+.stat-card,
+.support-card,
+.faq-list,
+.faq-question {
+  background: linear-gradient(145deg, #27294e, #30244f) !important;
+  border-color: rgba(196, 181, 253, 0.25) !important;
+}
+
+.cta-content {
+  background: linear-gradient(125deg, #30315f, #49275f) !important;
+  border-color: rgba(216, 180, 254, 0.35) !important;
+}
+
+.primary-btn,
+.primary-btn.cta-button {
+  background: linear-gradient(110deg, #5b6cff, #8b5cf6 58%, #d946ef) !important;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.24) !important;
+}
+
+.secondary-btn {
+  background: rgba(70, 60, 117, 0.65) !important;
+  border-color: rgba(221, 214, 254, 0.38) !important;
+}
+/* END ZORVA LIGHT INDIGO + LAVENDER BRAND FINISH */
+
+
+/* ZORVA NAVBAR LOGO CONTRAST FINISH */
+.navbar {
+  background: rgba(18, 10, 39, .97) !important;
+  border-bottom: 1px solid rgba(163, 95, 255, .25) !important;
+}
+.navbar .logo-link {
+  color: #ffffff !important;
+}
+.navbar .logo-link > div {
+  color: #ffffff !important;
+}
+.navbar .logo-link svg {
+  filter: drop-shadow(0 0 8px rgba(160, 70, 255, .42)) !important;
+}
+.navbar .logo-link a,
+.navbar .logo-link span {
+  color: #ffffff !important;
+}
+.navbar .nav-links a.active-nav-link {
+  color: #ed74ff !important;
+}
+.navbar .nav-links a:hover {
+  color: #69eaff !important;
+}
+.navbar a[href*="login"],
+.navbar a[href*="Login"],
+.navbar button {
+  border-radius: 12px;
+}
+
+
+/* ZORVA neon image wordmark */
+.zorva-logo-image-wrap {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.zorva-logo-image {
+  display: block;
+  width: 225px;
+  height: 66px;
+  object-fit: contain;
+  object-position: left center;
+}
+.zorva-logo-compact {
+  width: 205px;
+  height: 56px;
+}
+@media (max-width: 700px) {
+  .zorva-logo-image { width: 175px; height: 52px; }
+  .zorva-logo-compact { width: 160px; height: 46px; }
+}
+
+/* ZORVA neon image wordmark */
+.zorva-logo-image-wrap {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.zorva-logo-image {
+  display: block;
+  width: 225px;
+  height: 66px;
+  object-fit: contain;
+  object-position: left center;
+}
+.zorva-logo-compact {
+  width: 205px;
+  height: 56px;
+}
+@media (max-width: 700px) {
+  .zorva-logo-image { width: 175px; height: 52px; }
+  .zorva-logo-compact { width: 160px; height: 46px; }
+}
+
+
+
+/* ZORVA FINAL HOMEPAGE THEME */
+.home-page .features-section,
+.home-page .faq-section,
+.home-page .support-section {
+  background: linear-gradient(180deg, #10132d 0%, #171036 100%) !important;
+  color: #f8faff !important;
+}
+.home-page .section-heading h2,
+.home-page .section-heading h2 span,
+.home-page .feature-card h3,
+.home-page .faq-question,
+.home-page .support-content h2 {
+  color: #f8faff !important;
+}
+.home-page .section-heading h2 span {
+  background: linear-gradient(90deg, #22d3ee, #818cff, #e879f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.home-page .section-heading p,
+.home-page .feature-card p,
+.home-page .faq-answer,
+.home-page .support-content p {
+  color: #cbd5e8 !important;
+}
+.home-page .feature-card {
+  background: linear-gradient(145deg, #1b2045, #241440) !important;
+  border: 1px solid rgba(139, 92, 246, .35) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+.home-page .faq-item {
+  background: #191735 !important;
+  border-color: rgba(167, 139, 250, .3) !important;
+}
+.home-page .primary-btn,
+.home-page .cta-button,
+.home-page .whatsapp-button {
+  background: linear-gradient(110deg, #2563eb, #7040ff 60%, #d946ef) !important;
+  color: white !important;
+}
+
+/* ZORVA image wordmark */
+.zorva-brand-image {
+  display: flex;
+  align-items: center;
+  width: 205px;
+  height: 54px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.zorva-brand-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.zorva-brand-image-compact {
+  width: 170px;
+  height: 48px;
+}
+@media (max-width: 600px) {
+  .zorva-brand-image {
+    width: 155px;
+    height: 43px;
+  }
+}
+
+/* ZORVA NAVBAR LOGO — BIGGER SIZE */
+.navbar .zorva-brand-image {
+  width: 260px !important;
+  height: 64px !important;
+  overflow: visible !important;
+}
+
+.navbar .zorva-brand-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+@media (max-width: 900px) {
+  .navbar .zorva-brand-image {
+    width: 220px !important;
+    height: 56px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar .zorva-brand-image {
+    width: 175px !important;
+    height: 46px !important;
+  }
+}
+
+/* EXTRA LARGE ZORVA NAVBAR LOGO */
+.navbar .zorva-brand-image {
+  width: 320px !important;
+  height: 72px !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar .zorva-brand-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+.navbar .navbar-inner {
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .navbar .zorva-brand-image {
+    width: 250px !important;
+    height: 60px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar .zorva-brand-image {
+    width: 185px !important;
+    height: 48px !important;
+  }
+}
+
+/* EXTRA LARGE ZORVA NAVBAR LOGO */
+.navbar .zorva-brand-image {
+  width: 320px !important;
+  height: 72px !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar .zorva-brand-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+.navbar .navbar-inner {
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .navbar .zorva-brand-image {
+    width: 250px !important;
+    height: 60px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar .zorva-brand-image {
+    width: 185px !important;
+    height: 48px !important;
+  }
+}
+
+/* ZORVA EXTRA LARGE BRANDING */
+.navbar .navbar-inner {
+  min-height: 96px !important;
+}
+
+.navbar .zorva-brand-image {
+  width: 380px !important;
+  height: 88px !important;
+  flex-shrink: 0 !important;
+  overflow: visible !important;
+}
+
+.navbar .zorva-brand-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+.navbar .logo-link {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+@media (max-width: 1100px) {
+  .navbar .navbar-inner { min-height: 82px !important; }
+  .navbar .zorva-brand-image {
+    width: 270px !important;
+    height: 68px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar .navbar-inner { min-height: 70px !important; }
+  .navbar .zorva-brand-image {
+    width: 190px !important;
+    height: 50px !important;
+  }
+}
+
+/* RESTORE ORIGINAL NAVBAR LOGO SIZE */
+.navbar .navbar-inner {
+  min-height: 72px !important;
+}
+
+.navbar .zorva-brand-image {
+  width: 205px !important;
+  height: 54px !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar .zorva-brand-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+@media (max-width: 900px) {
+  .navbar .navbar-inner {
+    min-height: 72px !important;
+  }
+
+  .navbar .zorva-brand-image {
+    width: 180px !important;
+    height: 48px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar .navbar-inner {
+    min-height: 70px !important;
+  }
+
+  .navbar .zorva-brand-image {
+    width: 155px !important;
+    height: 43px !important;
+  }
+}
+
+/* EXTRA LARGE ZORVA NAVBAR LOGO */
+.navbar .zorva-brand-image {
+  width: 320px !important;
+  height: 72px !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar .zorva-brand-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+
+.navbar .navbar-inner {
+  gap: 24px;
+}
+
+@media (max-width: 1100px) {
+  .navbar .zorva-brand-image {
+    width: 250px !important;
+    height: 60px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar .zorva-brand-image {
+    width: 185px !important;
+    height: 48px !important;
+  }
+}
+
+/* ZORVA NAVBAR LOGO — BIGGER SIZE */
+.navbar .zorva-brand-image {
+  width: 260px !important;
+  height: 64px !important;
+  overflow: visible !important;
+}
+
+.navbar .zorva-brand-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+@media (max-width: 900px) {
+  .navbar .zorva-brand-image {
+    width: 220px !important;
+    height: 56px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar .zorva-brand-image {
+    width: 175px !important;
+    height: 46px !important;
+  }
+}
+
+/* ===== ZORVA SIGNATURE THEME ===== */
+:root {
+  --zorva-bg: #0b0619;
+  --zorva-surface: #1b1030;
+  --zorva-card: #24133d;
+  --zorva-cyan: #08d9ff;
+  --zorva-blue: #315cff;
+  --zorva-purple: #7b2cff;
+  --zorva-pink: #ed19ed;
+  --zorva-white: #f8f7ff;
+  --zorva-muted: #c4bddb;
+}
+
+body {
+  background: var(--zorva-bg);
+  color: var(--zorva-white);
+}
+
+.navbar {
+  background: rgba(22, 7, 35, 0.97) !important;
+  border-bottom: 1px solid rgba(180, 55, 255, 0.32) !important;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+  color: var(--zorva-pink) !important;
+}
+
+.login-btn,
+.zorva-home .z-btn-primary {
+  background: linear-gradient(
+    110deg,
+    var(--zorva-blue),
+    var(--zorva-purple),
+    var(--zorva-pink)
+  ) !important;
+  color: #fff !important;
+  border: 0 !important;
+  box-shadow: 0 7px 24px rgba(123, 44, 255, 0.24);
+}
+
+.zorva-home .z-btn-primary:hover,
+.login-btn:hover {
+  box-shadow: 0 9px 28px rgba(237, 25, 237, 0.3);
+  filter: brightness(1.1);
+}
+
+.zorva-home .z-gradient-text {
+  background: linear-gradient(
+    100deg,
+    #08d9ff 0%,
+    #6396ff 42%,
+    #a54aff 72%,
+    #ed19ed 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.zorva-home .z-feature,
+.zorva-home .z-how-item,
+.zorva-home .z-faq-item,
+.zorva-home .z-final-card {
+  background: linear-gradient(
+    145deg,
+    rgba(53, 29, 83, 0.88),
+    rgba(31, 15, 51, 0.96)
+  ) !important;
+  border-color: rgba(174, 107, 255, 0.3) !important;
+}
+
+.zorva-home .z-feature h3,
+.zorva-home .z-how-item h3,
+.zorva-home .z-faq-item,
+.zorva-home .z-final-card h3 {
+  color: #f8f7ff !important;
+}
+
+.zorva-home .z-feature p,
+.zorva-home .z-how-item p,
+.zorva-home .z-final-card p {
+  color: #d0c7e5 !important;
+}
+
+.zorva-home .z-feature:hover {
+  border-color: rgba(8, 217, 255, 0.65) !important;
+  box-shadow: 0 14px 34px rgba(8, 217, 255, 0.08);
+}
+
+.zorva-home .z-eyebrow,
+.zorva-home .z-eyebrow-dot {
+  color: var(--zorva-cyan);
+}
+
+.zorva-home .z-eyebrow-dot {
+  background: var(--zorva-cyan);
+  box-shadow: 0 0 12px rgba(8, 217, 255, 0.55);
+}
+
+.zorva-home .z-btn-secondary {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  border-color: rgba(197, 156, 255, 0.5) !important;
+}
+
+.zorva-home .z-btn-secondary:hover {
+  border-color: var(--zorva-cyan) !important;
+}
+
+
+/* Final ZORVA gradient polish */
+.zorva-home h2 .z-gradient-text,
+.zorva-home .z-gradient-text {
+  background: linear-gradient(
+    100deg,
+    #08d9ff 0%,
+    #4d7cff 38%,
+    #9b43ff 68%,
+    #ed19ed 100%
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.zorva-home .z-feature h3,
+.zorva-home .z-how-item h3,
+.zorva-home .z-final-card h3 {
+  color: #f8f7ff !important;
+}
+
+.zorva-home .z-feature p,
+.zorva-home .z-how-item p,
+.zorva-home .z-final-card p {
+  color: #d0c7e5 !important;
+}
+
+/* ZORVA final brand gradient */
+.zorva-home .z-gradient-text,
+.zorva-home h2 strong,
+.zorva-home h2 span {
+  background: linear-gradient(
+    100deg,
+    #08d9ff 0%,
+    #477bff 35%,
+    #963dff 68%,
+    #ed19ed 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.zorva-home .z-feature h3,
+.zorva-home .z-how-item h3,
+.zorva-home .z-final-card h3 {
+  color: #f8f7ff !important;
+}
+
+.zorva-home .z-feature p,
+.zorva-home .z-how-item p,
+.zorva-home .z-final-card p {
+  color: #d0c7e5 !important;
+}
+
+/* ZORVA final readability polish */
+.zorva-home .z-quote,
+.zorva-home .hero-quote,
+.zorva-home blockquote {
+  color: #c4d8ff !important;
+  opacity: 1 !important;
+}
+
+.zorva-home .z-quote *,
+.zorva-home .hero-quote * {
+  color: #c4d8ff !important;
+  opacity: 1 !important;
+}
+
+.zorva-home .z-gradient-text {
+  background: linear-gradient(100deg, #08d9ff 0%, #8abaff 52%, #ed36ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zorva-home .z-btn-primary {
+  background: linear-gradient(110deg, #245bff, #8b19ff 58%, #ed00e8);
+  color: #fff;
+}
+

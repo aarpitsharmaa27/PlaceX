@@ -1,0 +1,783 @@
+
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+const quotes = [
+  "Prepare with purpose. Walk in with confidence.",
+  "Know the company. Practice the questions.",
+  "Your next opportunity starts with preparation.",
+];
+
+const roles = [
+  "Software Engineer",
+  "Data Analyst",
+  "Business Analyst",
+  "Product Associate",
+];
+
+const faqs = [
+  {
+    q: "What is ZORVA?",
+    a: "ZORVA brings company information, interview questions and student-shared placement experiences together in one platform.",
+  },
+  {
+    q: "Can I prepare for a specific company?",
+    a: "Yes. Explore the companies available on ZORVA and browse their associated interview questions and experiences.",
+  },
+  {
+    q: "Does ZORVA use AI?",
+    a: "ZORVA includes an AI assistant to help with placement-related queries. Its answers should be treated as guidance and verified when needed.",
+  },
+  {
+    q: "Are past interview experiences a guarantee?",
+    a: "No. Past experiences are useful preparation material, but companies can change their selection process and requirements.",
+  },
+];
+
+function Home() {
+  const [quoteIndex, setQuoteIndex] = useState(0);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [openFaq, setOpenFaq] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(
+      () => setQuoteIndex((i) => (i + 1) % quotes.length),
+      3500
+    );
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(
+      () => setRoleIndex((i) => (i + 1) % roles.length),
+      2400
+    );
+    return () => clearInterval(timer);
+  }, []);
+
+  const features = [
+    {
+      icon: "⌘",
+      title: "Company Intelligence",
+      description:
+        "Explore company profiles and understand the opportunities available to you.",
+      link: "/companies",
+      action: "Explore companies",
+    },
+    {
+      icon: "✳",
+      title: "Interview Practice",
+      description:
+        "Build confidence by preparing with interview questions and relevant topics.",
+      link: "/questions",
+      action: "Practice questions",
+    },
+    {
+      icon: "◉",
+      title: "Real Experiences",
+      description:
+        "Learn from placement experiences shared by students before you.",
+      link: "/experiences",
+      action: "Read experiences",
+    },
+    {
+      icon: "✦",
+      title: "AI Career Assistant",
+      description:
+        "Get AI-powered assistance for placement preparation and career questions.",
+      link: "/ai-assistant",
+      action: "Ask the assistant",
+    },
+  ];
+
+  return (
+    <main className="zorva-home">
+      <style>{`
+        .zorva-home {
+          --z-ink: #10152f;
+          --z-muted: #68718a;
+          --z-blue: #4263ff;
+          --z-cyan: #38c9f5;
+          font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+          color: var(--z-ink);
+          background: #f7f8fc;
+          overflow: hidden;
+        }
+
+        .zorva-home * { box-sizing: border-box; }
+        .z-container { width: min(1180px, calc(100% - 48px)); margin: auto; }
+
+        .z-hero {
+          position: relative;
+          isolation: isolate;
+          overflow: hidden;
+          color: white;
+          background:
+            radial-gradient(ellipse at 83% 30%, #344bbf 0%, transparent 34%),
+            radial-gradient(ellipse at 68% 100%, #202c73 0%, transparent 40%),
+            #0c1230;
+        }
+
+        .z-hero::before {
+          content: "";
+          position: absolute;
+          z-index: -1;
+          inset: 0;
+          opacity: .18;
+          background-image: radial-gradient(#a5b7ff 1px, transparent 1px);
+          background-size: 28px 28px;
+          mask-image: linear-gradient(90deg, transparent, black);
+        }
+
+        .z-hero-grid {
+          min-height: 610px;
+          padding-top: 76px;
+          padding-bottom: 76px;
+          display: grid;
+          grid-template-columns: 1.04fr .96fr;
+          gap: 48px;
+          align-items: center;
+        }
+
+        .z-eyebrow {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          border: 1px solid #ffffff29;
+          border-radius: 100px;
+          background: #ffffff0d;
+          padding: 9px 14px;
+          color: #d4ddff;
+          font-size: 11px;
+          font-weight: 750;
+          letter-spacing: 1.3px;
+        }
+
+        .z-eyebrow-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #53d7ff;
+          box-shadow: 0 0 12px #53d7ff;
+        }
+
+        .z-hero h1 {
+          margin: 25px 0 20px;
+          max-width: 680px;
+          color: white;
+          font-size: clamp(43px, 5.1vw, 70px);
+          font-weight: 820;
+          letter-spacing: -3.5px;
+          line-height: 1.02;
+        }
+
+        .z-gradient-text {
+          color: #73d9ff;
+          background: linear-gradient(90deg, #35caff, #a6b5ff);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+
+        .z-hero-copy {
+          max-width: 550px;
+          color: #c4cce8;
+          font-size: 16px;
+          line-height: 1.85;
+        }
+
+        .z-quote {
+          min-height: 24px;
+          margin-top: 20px;
+          color: #8bdcff;
+          font-size: 13px;
+        }
+
+        .z-actions {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-top: 27px;
+        }
+
+        .z-btn {
+          display: inline-flex;
+          justify-content: center;
+          align-items: center;
+          gap: 12px;
+          min-height: 48px;
+          padding: 0 21px;
+          border-radius: 11px;
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: 750;
+          transition: transform .2s, box-shadow .2s, background .2s;
+        }
+
+        .z-btn:hover { transform: translateY(-2px); }
+        .z-btn-primary {
+          color: #fff;
+          background: linear-gradient(110deg, #4263ff, #168fea);
+          box-shadow: 0 10px 30px #315bff38;
+        }
+
+        .z-btn-secondary {
+          color: white;
+          border: 1px solid #ffffff3d;
+          background: #ffffff0b;
+        }
+
+        .z-proof {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 9px;
+          margin-top: 34px;
+        }
+
+        .z-proof span {
+          padding: 9px 12px;
+          border: 1px solid #ffffff20;
+          border-radius: 9px;
+          color: #d5def7;
+          background: #ffffff09;
+          font-size: 11px;
+        }
+
+        .z-journey-wrap { position: relative; padding: 18px 10px; }
+        .z-orb {
+          position: absolute;
+          width: 280px;
+          height: 280px;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          border-radius: 50%;
+          background: #4e67ff44;
+          filter: blur(65px);
+          pointer-events: none;
+        }
+
+        .z-journey {
+          position: relative;
+          padding: 24px;
+          border: 1px solid #ffffff24;
+          border-radius: 22px;
+          background: linear-gradient(145deg, #172653eF, #101936f5);
+          box-shadow: 0 30px 80px #0004;
+          backdrop-filter: blur(18px);
+        }
+
+        .z-journey-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          padding-bottom: 20px;
+          border-bottom: 1px solid #ffffff16;
+        }
+
+        .z-small-label {
+          color: #6ed9ff;
+          font-size: 9px;
+          font-weight: 800;
+          letter-spacing: 1.5px;
+        }
+
+        .z-journey-head h2 {
+          margin: 7px 0 0;
+          color: white;
+          font-size: 17px;
+          letter-spacing: -.3px;
+        }
+
+        .z-count { color: #aab8e0; font-size: 12px; }
+        .z-steps { display: grid; gap: 10px; padding: 20px 0; }
+
+        .z-step {
+          display: flex;
+          align-items: center;
+          gap: 13px;
+          padding: 13px;
+          border: 1px solid #ffffff13;
+          border-radius: 13px;
+          background: #ffffff08;
+          transition: background .2s, transform .2s;
+        }
+
+        .z-step:hover { background: #ffffff12; transform: translateX(3px); }
+
+        .z-step-icon {
+          display: grid;
+          place-items: center;
+          flex: 0 0 39px;
+          height: 39px;
+          border-radius: 11px;
+          color: #8adfff;
+          background: #4275ff20;
+          font-size: 17px;
+          font-weight: 800;
+        }
+
+        .z-step:nth-child(2) .z-step-icon { color: #c0a6ff; background: #8962ff20; }
+        .z-step:nth-child(3) .z-step-icon { color: #ffd18b; background: #ffb84d19; }
+        .z-step:nth-child(4) .z-step-icon { color: #72edbb; background: #37d99a19; }
+
+        .z-step-text { min-width: 0; flex: 1; }
+        .z-step-text small {
+          display: block;
+          margin-bottom: 3px;
+          color: #7d91c1;
+          font-size: 9px;
+        }
+
+        .z-step-text strong { display: block; color: #f6f8ff; font-size: 12px; }
+        .z-step-text p { margin: 4px 0 0; color: #a3b1d4; font-size: 10px; }
+        .z-check { color: #68e4b1; font-size: 14px; }
+
+        .z-insight {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 14px;
+          border: 1px solid #5b8bff2c;
+          border-radius: 12px;
+          background: linear-gradient(90deg, #397dff16, #8a69ff14);
+        }
+
+        .z-insight-symbol {
+          display: grid;
+          place-items: center;
+          width: 34px;
+          height: 34px;
+          border-radius: 10px;
+          color: #8ddfff;
+          background: #397dff23;
+        }
+
+        .z-insight strong { display: block; margin-top: 4px; color: #e0e9ff; font-size: 11px; }
+
+        .z-section { padding: 88px 0; }
+        .z-section-head { max-width: 700px; margin: 0 auto 42px; text-align: center; }
+        .z-section-kicker {
+          color: #4263ff;
+          font-size: 10px;
+          font-weight: 850;
+          letter-spacing: 1.7px;
+        }
+
+        .z-section-head h2 {
+          margin: 13px 0;
+          color: #111831;
+          font-size: clamp(30px, 4vw, 45px);
+          letter-spacing: -1.8px;
+          line-height: 1.12;
+        }
+
+        .z-section-head h2 span { color: #4263ff; }
+        .z-section-head p { color: #707a91; font-size: 14px; line-height: 1.8; }
+
+        .z-feature-grid {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 16px;
+        }
+
+        .z-feature {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          min-height: 245px;
+          padding: 24px;
+          border: 1px solid #e5e9f3;
+          border-radius: 17px;
+          background: white;
+          box-shadow: 0 8px 28px #182b5008;
+          transition: transform .22s, border-color .22s, box-shadow .22s;
+        }
+
+        .z-feature:hover {
+          transform: translateY(-5px);
+          border-color: #c5d0ff;
+          box-shadow: 0 18px 38px #263c8011;
+        }
+
+        .z-feature-icon {
+          display: grid;
+          place-items: center;
+          width: 45px;
+          height: 45px;
+          border: 1px solid #e0e6ff;
+          border-radius: 13px;
+          color: #4263ff;
+          background: #f0f3ff;
+          font-size: 23px;
+          font-weight: 800;
+        }
+
+        .z-feature h3 { margin: 22px 0 9px; color: #151d39; font-size: 16px; }
+        .z-feature p { margin: 0 0 20px; color: #737d92; font-size: 12px; line-height: 1.8; }
+        .z-feature a { margin-top: auto; color: #4263ff; font-size: 12px; font-weight: 800; text-decoration: none; }
+        .z-feature a:hover { text-decoration: underline; }
+
+        .z-how {
+          padding: 60px 0;
+          border-top: 1px solid #e8ebf4;
+          border-bottom: 1px solid #e8ebf4;
+          background: #fff;
+        }
+
+        .z-how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+        .z-how-item { padding: 20px 22px; border-left: 2px solid #dce4ff; }
+        .z-how-item span { color: #4263ff; font-size: 11px; font-weight: 850; letter-spacing: 1px; }
+        .z-how-item h3 { margin: 10px 0 8px; color: #161e39; font-size: 17px; }
+        .z-how-item p { margin: 0; color: #737d92; font-size: 13px; line-height: 1.8; }
+
+        .z-faq { max-width: 820px; margin: auto; }
+        .z-faq-item { margin-bottom: 11px; overflow: hidden; border: 1px solid #e3e8f2; border-radius: 13px; background: white; }
+        .z-faq-q {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 16px;
+          width: 100%;
+          padding: 19px 21px;
+          border: 0;
+          color: #18213d;
+          background: transparent;
+          text-align: left;
+          font: inherit;
+          font-size: 13px;
+          font-weight: 750;
+          cursor: pointer;
+        }
+
+        .z-faq-q span:last-child { color: #4263ff; font-size: 21px; }
+        .z-faq-a { padding: 0 21px 19px; color: #6d7890; font-size: 13px; line-height: 1.8; }
+
+        .z-final { padding: 0 0 85px; }
+        .z-final-card {
+          position: relative;
+          overflow: hidden;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 25px;
+          padding: 42px;
+          border-radius: 22px;
+          color: white;
+          background: linear-gradient(115deg, #101733, #263b94 70%, #356ee9);
+        }
+
+        .z-final-card h2 { margin: 10px 0; color: white; font-size: clamp(25px, 3vw, 36px); letter-spacing: -1px; }
+        .z-final-card p { max-width: 610px; margin: 0; color: #cbd5f1; font-size: 13px; line-height: 1.8; }
+        .z-final-card .z-btn { flex-shrink: 0; color: #142044; background: white; }
+
+        .z-support { margin-top: 17px; color: #7a8498; font-size: 12px; text-align: center; }
+        .z-support a { color: #4263ff; font-weight: 750; text-decoration: none; }
+
+        @media (max-width: 1000px) {
+          .z-hero-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 60px; padding-bottom: 60px; }
+          .z-hero-content { max-width: 720px; }
+          .z-journey-wrap { width: min(600px, 100%); margin: auto; }
+          .z-feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 600px) {
+          .z-container { width: min(100% - 32px, 1180px); }
+          .z-hero-grid { padding-top: 48px; padding-bottom: 45px; }
+          .z-hero h1 { font-size: clamp(41px, 12vw, 57px); letter-spacing: -2.5px; }
+          .z-hero-copy { font-size: 14px; }
+          .z-actions { flex-direction: column; align-items: stretch; }
+          .z-proof { gap: 7px; }
+          .z-proof span { font-size: 10px; }
+          .z-journey { padding: 17px; border-radius: 17px; }
+          .z-journey-head h2 { font-size: 14px; }
+          .z-section { padding: 65px 0; }
+          .z-feature-grid, .z-how-grid { grid-template-columns: 1fr; }
+          .z-feature { min-height: auto; }
+          .z-final { padding-bottom: 55px; }
+          .z-final-card { align-items: flex-start; flex-direction: column; padding: 27px 22px; }
+          .z-final-card .z-btn { width: 100%; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .zorva-home *, .zorva-home *::before, .zorva-home *::after {
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+          }
+        }
+      `}
+
+        /* ZORVA PREMIUM VISUAL POLISH */
+        .zorva-home {
+          --zorva-blue: #2563eb;
+          --zorva-cyan: #22d3ee;
+          --zorva-purple: #7040ff;
+        }
+        .zorva-home .z-gradient-text {
+          background: linear-gradient(100deg, #08c8f6 0%, #60a5fa 48%, #a78bfa 100%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        .zorva-home .z-btn {
+          transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+        }
+        .zorva-home .z-btn-primary {
+          background: linear-gradient(120deg, #633bff 0%, #2563eb 58%, #0891b2 100%);
+          box-shadow: 0 8px 24px rgba(79, 70, 229, .24);
+        }
+        .zorva-home .z-btn-primary:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 13px 30px rgba(79, 70, 229, .38);
+        }
+        .zorva-home .z-btn-secondary:hover {
+          border-color: rgba(34, 211, 238, .65);
+          transform: translateY(-2px);
+        }
+        .zorva-home .z-feature,
+        .zorva-home .z-how-item {
+          transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+        }
+        .zorva-home .z-feature:hover,
+        .zorva-home .z-how-item:hover {
+          transform: translateY(-4px);
+          border-color: rgba(99, 102, 241, .42);
+          box-shadow: 0 18px 42px rgba(26, 36, 75, .09);
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .zorva-home .z-btn,
+          .zorva-home .z-feature,
+          .zorva-home .z-how-item {
+            transition: none;
+          }
+          .zorva-home .z-btn:hover,
+          .zorva-home .z-feature:hover,
+          .zorva-home .z-how-item:hover {
+            transform: none;
+          }
+        }
+</style>
+
+      <section className="z-hero">
+        <div className="z-container z-hero-grid">
+          <div className="z-hero-content">
+            <div className="z-eyebrow">
+              <span className="z-eyebrow-dot" />
+              ZORVA / CAREER PREPARATION
+            </div>
+
+            <h1>
+              Your next big move.
+              <br />
+              <span className="z-gradient-text">Prepare to make it.</span>
+            </h1>
+
+            <p className="z-hero-copy">
+              Explore companies, practice interview questions, learn from
+              student experiences, and get placement guidance in one place.
+            </p>
+
+            <div className="z-quote" aria-live="polite">
+              “ {quotes[quoteIndex]} ”
+            </div>
+
+            <div className="z-actions">
+              <Link className="z-btn z-btn-primary" to="/companies">
+                Explore companies <span>↗</span>
+              </Link>
+              <Link className="z-btn z-btn-secondary" to="/questions">
+                Practice questions
+              </Link>
+            </div>
+
+            <div className="z-proof">
+              <span>Company insights</span>
+              <span>Interview preparation</span>
+              <span>AI assistance</span>
+            </div>
+          </div>
+
+          <div className="z-journey-wrap">
+            <div className="z-orb" />
+            <div className="z-journey">
+              <div className="z-journey-head">
+                <div>
+                  <div className="z-small-label">YOUR PREPARATION PATH</div>
+                  <h2>From learning to placement</h2>
+                </div>
+                <span className="z-count">01 — 04</span>
+              </div>
+
+              <div className="z-steps">
+                <div className="z-step">
+                  <div className="z-step-icon">⌘</div>
+                  <div className="z-step-text">
+                    <small>STEP 01</small>
+                    <strong>Explore companies</strong>
+                    <p>Understand roles and opportunities</p>
+                  </div>
+                  <span className="z-check">↗</span>
+                </div>
+
+                <div className="z-step">
+                  <div className="z-step-icon">◎</div>
+                  <div className="z-step-text">
+                    <small>STEP 02</small>
+                    <strong>Discover your target role</strong>
+                    <p>{roles[roleIndex]}</p>
+                  </div>
+                  <span className="z-check">↗</span>
+                </div>
+
+                <div className="z-step">
+                  <div className="z-step-icon">✳</div>
+                  <div className="z-step-text">
+                    <small>STEP 03</small>
+                    <strong>Practice with purpose</strong>
+                    <p>Questions and shared experiences</p>
+                  </div>
+                  <span className="z-check">↗</span>
+                </div>
+
+                <div className="z-step">
+                  <div className="z-step-icon">✓</div>
+                  <div className="z-step-text">
+                    <small>STEP 04</small>
+                    <strong>Walk in with confidence</strong>
+                    <p>Be ready for your next opportunity</p>
+                  </div>
+                  <span className="z-check">✦</span>
+                </div>
+              </div>
+
+              <div className="z-insight">
+                <div className="z-insight-symbol">✦</div>
+                <div>
+                  <div className="z-small-label">THE ZORVA APPROACH</div>
+                  <strong>Prepare smarter. Move forward.</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="z-section">
+        <div className="z-container">
+          <div className="z-section-head">
+            <div className="z-section-kicker">BUILT FOR YOUR NEXT STEP</div>
+            <h2>
+              Everything you need.
+              <br />
+              <span>All in one place.</span>
+            </h2>
+            <p>
+              A focused space for company research, interview preparation,
+              real experiences and AI-assisted guidance.
+            </p>
+          </div>
+
+          <div className="z-feature-grid">
+            {features.map((feature) => (
+              <article className="z-feature" key={feature.title}>
+                <div className="z-feature-icon">{feature.icon}</div>
+                <h3>{feature.title}</h3>
+                <p>{feature.description}</p>
+                <Link to={feature.link}>{feature.action} ↗</Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="z-how">
+        <div className="z-container">
+          <div className="z-section-head">
+            <div className="z-section-kicker">YOUR JOURNEY</div>
+            <h2>Three steps. <span>One goal.</span></h2>
+            <p>Make your preparation more organized, one step at a time.</p>
+          </div>
+
+          <div className="z-how-grid">
+            <article className="z-how-item">
+              <span>01 / DISCOVER</span>
+              <h3>Know your companies</h3>
+              <p>Explore available company information and understand the roles that interest you.</p>
+            </article>
+            <article className="z-how-item">
+              <span>02 / PREPARE</span>
+              <h3>Practice with context</h3>
+              <p>Review interview questions and learn from experiences shared by students.</p>
+            </article>
+            <article className="z-how-item">
+              <span>03 / MOVE FORWARD</span>
+              <h3>Use your preparation</h3>
+              <p>Build confidence and approach placement opportunities with a clearer plan.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="z-section">
+        <div className="z-container">
+          <div className="z-section-head">
+            <div className="z-section-kicker">GOOD TO KNOW</div>
+            <h2>Frequently asked <span>questions.</span></h2>
+            <p>Some quick answers about using ZORVA.</p>
+          </div>
+
+          <div className="z-faq">
+            {faqs.map((faq, index) => (
+              <div className="z-faq-item" key={faq.q}>
+                <button
+                  type="button"
+                  className="z-faq-q"
+                  onClick={() => setOpenFaq(openFaq === index ? -1 : index)}
+                  aria-expanded={openFaq === index}
+                >
+                  <span>{faq.q}</span>
+                  <span>{openFaq === index ? "−" : "+"}</span>
+                </button>
+                {openFaq === index && <div className="z-faq-a">{faq.a}</div>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="z-final">
+        <div className="z-container">
+          <div className="z-final-card">
+            <div>
+              <div className="z-small-label">YOUR NEXT CHAPTER STARTS HERE</div>
+              <h2>Make your preparation count.</h2>
+              <p>
+                Start exploring companies, prepare with interview questions,
+                and use the tools available on ZORVA to move forward.
+              </p>
+            </div>
+            <Link className="z-btn" to="/companies">
+              Start exploring <span>↗</span>
+            </Link>
+          </div>
+
+          <div className="z-support">
+            Need placement-related help?{" "}
+            <a
+              href="https://wa.me/916230098227"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Contact support on WhatsApp ↗
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export default Home;
