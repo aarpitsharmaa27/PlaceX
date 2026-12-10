@@ -4,7 +4,9 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
 import ZorvaLogo from "../ZorvaLogo";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
 
 export default function Login() {
   const navigate = useNavigate();
@@ -50,8 +52,8 @@ export default function Login() {
       }
 
       // Temporary development session. We'll improve session security next.
-      sessionStorage.setItem("placex_access_token", data.access_token);
-      sessionStorage.setItem("placex_user", JSON.stringify(data.user));
+      sessionStorage.setItem("zorva_access_token", data.access_token);
+      sessionStorage.setItem("zorva_user", JSON.stringify(data.user));
 
       setMessage("Login successful! Redirecting...");
       setIsError(false);

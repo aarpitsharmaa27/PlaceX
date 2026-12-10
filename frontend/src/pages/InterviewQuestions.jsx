@@ -71,6 +71,7 @@ function InterviewQuestions() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react/set-state-in-effect
     setSelectedFilterCompany(selectedCompanyId);
     setPage(1);
     setOpenAnswers({});

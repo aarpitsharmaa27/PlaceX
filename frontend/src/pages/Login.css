@@ -1,92 +1,80 @@
-
 .placex-auth-page {
-  min-height: calc(100vh - 100px);
+  min-height: calc(100vh - 76px);
   box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 48px 20px;
+  padding: clamp(32px, 5vw, 64px) var(--z-pad, 24px);
   background:
-    radial-gradient(
-      circle at 10% 10%,
-      rgba(35, 120, 255, 0.09),
-      transparent 35%
-    ),
-    #f3f6fc;
+    radial-gradient(ellipse at 12% 12%, rgba(79, 70, 229, 0.22), transparent 42%),
+    radial-gradient(ellipse at 88% 30%, rgba(56, 189, 248, 0.12), transparent 46%),
+    radial-gradient(ellipse at 60% 100%, rgba(99, 102, 241, 0.14), transparent 48%);
 }
 
 .placex-auth-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   box-sizing: border-box;
-  padding: 38px;
-  border: 1px solid #e5eaf5;
-  border-radius: 22px;
-  background: #ffffff;
-  box-shadow: 0 20px 60px rgba(18, 40, 95, 0.1);
+  padding: clamp(28px, 4vw, 42px);
+  border: 1px solid var(--z-border, rgba(100, 116, 139, 0.28));
+  border-radius: 26px;
+  background: linear-gradient(160deg, rgba(19, 31, 52, 0.94), rgba(12, 20, 34, 0.98));
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(79, 70, 229, 0.16);
+  backdrop-filter: blur(8px);
 }
 
 .placex-auth-logo {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  margin-bottom: 35px;
-  color: #101a40;
+  margin-bottom: 30px;
   text-decoration: none;
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -1px;
 }
 
-.placex-logo-mark {
-  color: #0875ff;
-  font-size: 36px;
-  font-weight: 900;
-}
-
-.placex-logo-blue {
-  color: #0875ff;
+.placex-auth-logo .zorva-brand-image {
+  width: 210px;
+  height: 58px;
 }
 
 .placex-auth-heading {
-  margin-bottom: 28px;
+  margin-bottom: 26px;
   text-align: center;
 }
 
 .placex-auth-eyebrow {
-  color: #0875ff;
-  font-size: 10px;
+  color: var(--z-cyan, #38bdf8);
+  font-size: 14px;
   font-weight: 800;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.6px;
 }
 
 .placex-auth-heading h1 {
   margin: 12px 0 10px;
-  color: #111d45;
-  font-size: 32px;
-  letter-spacing: -1px;
+  color: var(--z-ink, #f1f5f9);
+  font-size: clamp(26px, 4vw, 33px);
+  letter-spacing: -0.6px;
 }
 
 .placex-auth-heading p {
   margin: 0;
-  color: #69758e;
-  font-size: 14px;
+  color: var(--z-muted, #a9b6cb);
+  font-size: 16px;
   line-height: 1.6;
 }
 
 .placex-auth-form {
   display: flex;
   flex-direction: column;
-  gap: 19px;
+  gap: 18px;
 }
 
 .placex-form-group label {
   display: block;
   margin-bottom: 9px;
-  color: #18264a;
-  font-size: 13px;
+  color: var(--z-muted, #a9b6cb);
+  font-size: 14px;
   font-weight: 700;
+  letter-spacing: 0.4px;
 }
 
 .placex-form-group input {
@@ -94,42 +82,46 @@
   min-width: 0;
   box-sizing: border-box;
   padding: 14px;
-  border: 1px solid #dce3ef;
-  border-radius: 10px;
+  border: 1px solid var(--z-border, rgba(100, 116, 139, 0.28));
+  border-radius: 12px;
   outline: none;
-  background: #ffffff;
-  color: #152143;
+  background: rgba(7, 12, 24, 0.6);
+  color: var(--z-ink, #f1f5f9);
   font-family: inherit;
-  font-size: 14px;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  font-size: 16px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
 }
 
 .placex-form-group input:focus {
-  border-color: #0875ff;
-  box-shadow: 0 0 0 3px rgba(8, 117, 255, 0.1);
+  border-color: var(--z-cyan, #38bdf8);
+  background: rgba(7, 12, 24, 0.85);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
 }
 
 .placex-form-group input::placeholder {
-  color: #a2acbe;
+  color: var(--z-muted-2, #7e8ea6);
 }
 
 .placex-password-input {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-right: 10px;
-  border: 1px solid #dce3ef;
-  border-radius: 10px;
+  padding-right: 12px;
+  border: 1px solid var(--z-border, rgba(100, 116, 139, 0.28));
+  border-radius: 12px;
+  background: rgba(7, 12, 24, 0.6);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .placex-password-input:focus-within {
-  border-color: #0875ff;
-  box-shadow: 0 0 0 3px rgba(8, 117, 255, 0.1);
+  border-color: var(--z-cyan, #38bdf8);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
 }
 
 .placex-password-input input {
   flex: 1;
   border: none;
+  background: transparent;
   box-shadow: none;
 }
 
@@ -141,9 +133,9 @@
   flex-shrink: 0;
   border: none;
   background: transparent;
-  color: #0875ff;
+  color: var(--z-cyan, #38bdf8);
   font-family: inherit;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -154,82 +146,97 @@
   justify-content: center;
   gap: 10px;
   width: 100%;
-  margin-top: 5px;
+  margin-top: 6px;
   padding: 15px;
   border: none;
-  border-radius: 10px;
-  background: linear-gradient(100deg, #0860f7, #0797ff);
-  box-shadow: 0 8px 20px rgba(8, 96, 247, 0.2);
+  border-radius: 12px;
+  background: var(--z-grad, linear-gradient(110deg, #2563eb, #4f46e5 58%, #6366f1));
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.34);
   color: #ffffff;
   font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 800;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+  transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
 }
 
-.placex-auth-submit:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 11px 24px rgba(8, 96, 247, 0.28);
+.placex-auth-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 16px 34px rgba(99, 102, 241, 0.38);
+}
+
+.placex-auth-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .placex-auth-message {
   margin: 0;
-  color: #9a5200;
-  font-size: 13px;
+  padding: 11px 13px;
+  border: 1px solid var(--z-border, rgba(100, 116, 139, 0.28));
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #cdf6ff !important;
+  font-size: 15px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
 .placex-auth-divider {
-  margin: 27px 0 18px;
+  margin: 26px 0 18px;
   text-align: center;
 }
 
 .placex-auth-divider span {
-  color: #9aa4b8;
-  font-size: 9px;
+  color: var(--z-muted-2, #7e8ea6);
+  font-size: 13.5px;
   font-weight: 700;
-  letter-spacing: 1px;
+  letter-spacing: 1.2px;
 }
 
 .placex-auth-footer {
   margin: 0;
-  color: #263657;
+  color: var(--z-muted, #a9b6cb);
   text-align: center;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .placex-auth-footer span {
-  color: #69758e;
+  color: var(--z-muted, #a9b6cb);
 }
 
+.placex-auth-footer a,
 .placex-back-home {
-  display: block;
-  margin-top: 24px;
-  color: #0875ff;
-  text-align: center;
+  color: var(--z-cyan, #38bdf8);
   text-decoration: none;
-  font-size: 13px;
   font-weight: 700;
 }
 
+.placex-auth-footer a:hover,
 .placex-back-home:hover {
   text-decoration: underline;
 }
 
+.placex-back-home {
+  display: block;
+  margin-top: 22px;
+  text-align: center;
+  font-size: 15px;
+}
+
 @media (max-width: 480px) {
   .placex-auth-page {
-    min-height: calc(100vh - 80px);
+    min-height: calc(100vh - 70px);
     padding: 24px 14px;
   }
 
   .placex-auth-card {
     padding: 28px 22px;
-    border-radius: 17px;
+    border-radius: 20px;
   }
 
   .placex-auth-heading h1 {
-    font-size: 28px;
+    font-size: 27px;
   }
 }

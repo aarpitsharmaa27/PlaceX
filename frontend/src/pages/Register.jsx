@@ -4,7 +4,9 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
 import ZorvaLogo from "../ZorvaLogo";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
 
 export default function Register() {
   const navigate = useNavigate();
@@ -64,8 +66,8 @@ export default function Register() {
         throw new Error("The server returned an unexpected response.");
       }
 
-      sessionStorage.setItem("placex_access_token", data.access_token);
-      sessionStorage.setItem("placex_user", JSON.stringify(data.user));
+      sessionStorage.setItem("zorva_access_token", data.access_token);
+      sessionStorage.setItem("zorva_user", JSON.stringify(data.user));
 
       navigate("/", {
         replace: true,

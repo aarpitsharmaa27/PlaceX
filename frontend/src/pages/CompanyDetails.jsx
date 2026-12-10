@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
+import CompanyPractice from "./CompanyPractice";
+
 const API_BASE = (
   import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"
 ).replace(/\/+$/, "");
@@ -40,6 +42,7 @@ function CompanyDetails() {
 
   const [company, setCompany] = useState(null);
   const [questionCount, setQuestionCount] = useState(0);
+  const [practiceQuestions, setPracticeQuestions] = useState([]);
   const [experienceCount, setExperienceCount] = useState(0);
   const [logoFailed, setLogoFailed] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -58,7 +61,7 @@ function CompanyDetails() {
         const responses = await Promise.all([
           fetch(`${API_BASE}/companies/${id}`),
           fetch(
-            `${API_BASE}/interview-questions/?company_id=${id}&page=1&limit=1`
+            `${API_BASE}/interview-questions/?company_id=${id}&page=1&limit=50`
           ),
           fetch(
             `${API_BASE}/interview-experiences/?company_id=${id}&page=1&limit=1`
@@ -94,6 +97,7 @@ function CompanyDetails() {
 
         setCompany(companyData);
         setQuestionCount(questionsData.total ?? 0);
+        setPracticeQuestions(questionsData.items || []);
         setExperienceCount(experiencesData.total ?? 0);
       } catch (err) {
         if (!cancelled) {
@@ -269,6 +273,8 @@ function CompanyDetails() {
               "A company description has not yet been added to the current dataset. Company information can be updated as verified details become available."}
           </p>
         </section>
+
+        <CompanyPractice company={company} questions={practiceQuestions} />
 
         <section className="preparation-section">
           <div className="preparation-heading">

@@ -39,6 +39,11 @@ ALGORITHM = "HS256"
 ACCESS_TOKEN_MINUTES = 60
 
 
+def admin_emails() -> set[str]:
+    raw = os.getenv("ADMIN_EMAILS", "")
+    return {item.strip().lower() for item in raw.split(",") if item.strip()}
+
+
 def get_db():
     db = SessionLocal()
     try:
@@ -78,6 +83,7 @@ def register(data: RegisterRequest, db: Session = Depends(get_db)):
         name=data.name,
         email=data.email,
         hashed_password=password_hash.hash(data.password),
+        is_admin=data.email in admin_emails(),
     )
     db.add(user)
 
@@ -97,6 +103,7 @@ def register(data: RegisterRequest, db: Session = Depends(get_db)):
             id=user.id,
             name=user.name,
             email=user.email,
+            is_admin=user.is_admin,
         ),
     )
 
@@ -116,11 +123,71 @@ def login(data: LoginRequest, db: Session = Depends(get_db)):
             headers={"WWW-Authenticate": "Bearer"},
         )
 
+    user.last_login_at = datetime.now(timezone.utc)
+    user.login_count = (user.login_count or 0) + 1
+
+    if data.email in admin_emails():
+        user.is_admin = True
+
+    db.commit()
+    db.refresh(user)
+
     return AuthResponse(
         access_token=create_access_token(user.id),
         user=UserResponse(
             id=user.id,
             name=user.name,
             email=user.email,
+            is_admin=user.is_admin,
         ),
     )
+
+
+bearer_scheme = HTTPBearer(auto_error=False)
+
+
+def get_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User:
+    unauthorized = HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Authentication required.",
+        headers={"WWW-Authenticate": "Bearer"},
+    )
+
+    if credentials is None:
+        raise unauthorized
+
+    try:
+        payload = jwt.decode(
+            credentials.credentials,
+            SECRET_KEY,
+            algorithms=[ALGORITHM],
+        )
+        user_id = int(payload.get("sub", ""))
+    except (InvalidTokenError, ValueError, TypeError):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid or expired token.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    user = db.get(User, user_id)
+
+    if user is None:
+        raise unauthorized
+
+    return user
+
+
+def get_current_admin(
+    user: User = Depends(get_current_user),
+) -> User:
+    if not user.is_admin:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Admin access required.",
+        )
+
+    return user

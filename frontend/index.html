@@ -6,7 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZORVA | Smarter Careers, Powered by AI</title>
     <meta name="description" content="ZORVA helps students prepare for placements with company insights, interview questions, student experiences and AI assistance." />
-</head>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("zorva-theme");
+          if (saved !== "dark" && saved !== "light") {
+            saved =
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          }
+          document.documentElement.setAttribute("data-theme", saved);
+        } catch (error) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

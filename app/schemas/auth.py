@@ -1,4 +1,6 @@
 
+from datetime import datetime
+
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -41,9 +43,27 @@ class UserResponse(BaseModel):
     id: int
     name: str
     email: str
+    is_admin: bool = False
 
 
 class AuthResponse(BaseModel):
     access_token: str
     token_type: str = "bearer"
     user: UserResponse
+
+
+class AdminUserItem(BaseModel):
+    id: int
+    name: str
+    email: str
+    is_admin: bool
+    login_count: int
+    created_at: datetime
+    last_login_at: datetime | None
+
+
+class AdminUsersResponse(BaseModel):
+    total: int
+    logged_in: int
+    never_logged_in: int
+    users: list[AdminUserItem]

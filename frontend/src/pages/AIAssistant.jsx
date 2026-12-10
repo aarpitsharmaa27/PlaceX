@@ -105,7 +105,7 @@ function AIAssistant() {
           sources: data.sources || [],
         },
       ]);
-    } catch (err) {
+    } catch {
       setError(
         "Backend se connect nahi ho paaya. Check karo ki backend URL aur deployment settings sahi hain."
       );

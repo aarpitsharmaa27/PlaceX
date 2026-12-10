@@ -103,8 +103,13 @@ function Experiences() {
             1. We can show company filter
             2. We can show company name on cards
           */
+          const firstCompanyParams = new URLSearchParams({
+            page: "1",
+            limit: "100",
+          });
+
           const companiesResponse = await fetch(
-            `${API_BASE}/companies/`
+            `${API_BASE}/companies/?${firstCompanyParams}`
           );
 
           if (!companiesResponse.ok) {
@@ -116,11 +121,46 @@ function Experiences() {
           const companiesData =
             await companiesResponse.json();
 
-          const companyItems = Array.isArray(
+          let companyItems = Array.isArray(
             companiesData
           )
             ? companiesData
             : companiesData.items || [];
+
+          const totalCompanyPages = Array.isArray(
+            companiesData
+          )
+            ? 1
+            : Number(companiesData.pages || 1);
+
+          for (
+            let companyPage = 2;
+            companyPage <= totalCompanyPages;
+            companyPage += 1
+          ) {
+            const companyParams = new URLSearchParams({
+              page: String(companyPage),
+              limit: "100",
+            });
+
+            const response = await fetch(
+              `${API_BASE}/companies/?${companyParams}`
+            );
+
+            if (!response.ok) {
+              throw new Error(
+                "Failed to fetch companies"
+              );
+            }
+
+            const data = await response.json();
+
+            const items = Array.isArray(data)
+              ? data
+              : data.items || [];
+
+            companyItems = companyItems.concat(items);
+          }
 
           setCompanies(companyItems);
           setCompany(null);

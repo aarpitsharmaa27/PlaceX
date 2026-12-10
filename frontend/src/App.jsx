@@ -20,22 +20,46 @@ import CompanyDetails from "./pages/CompanyDetails";
 import AIAssistant from "./pages/AIAssistant";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
+import Admin from "./pages/Admin";
 
 import "./App.css";
+import "./zorva-pages.css";
 
 function readStoredUser() {
   try {
-    const storedUser = sessionStorage.getItem("placex_user");
+    const storedUser = sessionStorage.getItem("zorva_user");
     return storedUser ? JSON.parse(storedUser) : null;
   } catch {
     return null;
   }
 }
 
+function readStoredTheme() {
+  try {
+    const saved = localStorage.getItem("zorva-theme");
+    if (saved === "dark" || saved === "light") {
+      return saved;
+    }
+  } catch {
+    /* ignore */
+  }
+
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+  ) {
+    return "dark";
+  }
+
+  return "light";
+}
+
 function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [user, setUser] = useState(readStoredUser);
+  const [theme, setTheme] = useState(readStoredTheme);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -44,7 +68,22 @@ function Navigation() {
     setMenuOpen(false);
   };
 
+  const toggleTheme = () => {
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
+  };
+
   useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+
+    try {
+      localStorage.setItem("zorva-theme", theme);
+    } catch {
+      /* ignore */
+    }
+  }, [theme]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react/set-state-in-effect
     setUser(readStoredUser());
   }, [location.pathname]);
 
@@ -61,8 +100,8 @@ function Navigation() {
   }, []);
 
   const handleLogout = () => {
-    sessionStorage.removeItem("placex_access_token");
-    sessionStorage.removeItem("placex_user");
+    sessionStorage.removeItem("zorva_access_token");
+    sessionStorage.removeItem("zorva_user");
 
     setUser(null);
     setProfileOpen(false);
@@ -79,6 +118,10 @@ function Navigation() {
     { to: "/experiences", label: "Experiences" },
     { to: "/ai-assistant", label: "AI Assistant" },
   ];
+
+  if (user?.is_admin) {
+    navLinks.push({ to: "/admin", label: "Admin" });
+  }
 
   const isActiveLink = (path) => {
     if (path === "/") {
@@ -103,6 +146,7 @@ function Navigation() {
           to={item.to}
           onClick={closeMenu}
           className={isActiveLink(item.to) ? "active-nav-link" : ""}
+          aria-current={isActiveLink(item.to) ? "page" : undefined}
         >
           {item.label}
         </Link>
@@ -122,6 +166,7 @@ function Navigation() {
         onClick={() => setProfileOpen((open) => !open)}
         aria-label="Open profile menu"
         aria-expanded={profileOpen}
+        aria-haspopup="true"
       >
         {(user?.name || "A").trim().charAt(0).toUpperCase()}
       </button>
@@ -150,7 +195,7 @@ function Navigation() {
   );
 
   return (
-    <nav className="navbar">
+    <nav className="navbar" aria-label="Primary">
       <div className="navbar-inner">
         <Link
           to="/"
@@ -177,18 +222,54 @@ function Navigation() {
         </div>
 
         <button
+          className="theme-toggle"
+          type="button"
+          onClick={toggleTheme}
+          aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          title={theme === "dark" ? "Light mode" : "Dark mode"}
+        >
+          {theme === "dark" ? (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+          ) : (
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          )}
+        </button>
+
+        <button
           className="menu-btn"
           type="button"
           onClick={() => setMenuOpen((previous) => !previous)}
           aria-label="Toggle menu"
           aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           {menuOpen ? "✕" : "☰"}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="mobile-menu">
+        <div className="mobile-menu" id="mobile-menu">
           {renderLinks()}
 
           {user ? (
@@ -219,6 +300,7 @@ function App() {
         <Route path="/experiences" element={<Experiences />} />
         <Route path="/ai-assistant" element={<AIAssistant />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/admin" element={<Admin />} />
       </Routes>
     </BrowserRouter>
   );
