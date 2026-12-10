@@ -70,6 +70,7 @@ allowed_origins = [
     "http://127.0.0.1:5173",
     "http://localhost:5177",
     "http://127.0.0.1:5177",
+    "https://zorva-livid.vercel.app",
 ]
 
 frontend_origins = os.getenv("FRONTEND_ORIGIN", "")
