@@ -13,6 +13,7 @@ from app.routers.companies import router as companies_router
 from app.routers.interview_experiences import router as interview_experiences_router
 from app.routers.interview_questions import router as interview_questions_router
 from app.routers.ai_assistant import router as ai_assistant_router
+from app.seed_database import initialize_database
 
 
 class RateLimitMiddleware(BaseHTTPMiddleware):
@@ -95,6 +96,14 @@ app.include_router(admin_router)
 app.include_router(interview_experiences_router)
 app.include_router(interview_questions_router)
 app.include_router(ai_assistant_router)
+
+
+@app.on_event("startup")
+def _bootstrap_database():
+    try:
+        initialize_database()
+    except Exception as exc:  # noqa: BLE001
+        print(f"[startup] Database initialization skipped/failed: {exc}")
 
 
 @app.get("/")

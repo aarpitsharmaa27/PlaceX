@@ -40,7 +40,7 @@ class ChatResponse(BaseModel):
 
 
 # -----------------------------
-# Retrieve relevant PlaceX data
+# Retrieve relevant Zorva data
 # -----------------------------
 
 def get_context(message: str):
@@ -247,7 +247,7 @@ def get_context(message: str):
 
         if not parts:
             return (
-                "No directly relevant PlaceX database records were found. "
+                "No directly relevant Zorva database records were found. "
                 "Answer general preparation questions using general knowledge, "
                 "and do not claim unsupported facts came from the database.",
                 [],
@@ -300,14 +300,14 @@ def chat(request: ChatRequest):
         )
 
         prompt = f"""
-You are PlaceX, a friendly college placement preparation assistant.
+You are Zorva, a friendly college placement preparation assistant.
 
 Rules:
 - Reply in simple Hinglish unless English is requested.
 - Be concise, friendly and practical.
 - Usually use 4-8 bullet points.
 - Give longer roadmaps only when the student explicitly asks for one.
-- Use supplied PlaceX records for company-specific facts.
+- Use supplied Zorva records for company-specific facts.
 - Never invent eligibility, salaries, hiring criteria or interview rounds.
 - If a fact is missing, say it is unavailable.
 - Separate general advice from database facts.
@@ -317,7 +317,7 @@ Rules:
 Student question:
 {message}
 
-PlaceX database records:
+Zorva database records:
 {context[:6000] or "No relevant database records found."}
 """
 
@@ -360,7 +360,7 @@ PlaceX database records:
 
         fallback = (
             "Bro, abhi AI response generate nahi ho paaya, "
-            "lekin main PlaceX database se relevant information dikha raha hoon.\n\n"
+            "lekin main Zorva database se relevant information dikha raha hoon.\n\n"
             f"Your question: {message}\n\n"
             "Relevant records:\n"
             f"{context[:3000] or 'No relevant records found.'}\n\n"

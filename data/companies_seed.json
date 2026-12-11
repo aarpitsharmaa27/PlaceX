@@ -1,0 +1,751 @@
+[
+  {
+    "id": 1,
+    "name": "TCS",
+    "website": "https://www.tcs.com",
+    "industry": "Information Technology",
+    "description": "Tata Consultancy Services"
+  },
+  {
+    "id": 2,
+    "name": "314e Eorporation",
+    "website": "https://www.314e.com/",
+    "industry": "Healthcare IT and Software Solutions",
+    "description": "Healthcare technology company providing software products and IT services for hospitals and health systems, including healthcare interoperability, data analytics, EHR support, and revenue cycle management solutions."
+  },
+  {
+    "id": 3,
+    "name": "75Way tech",
+    "website": "https://75way.com/",
+    "industry": "IT Services and IT Consulting",
+    "description": "Technology services company providing AI, blockchain, mobile and web application development, custom software, IoT, CRM, and data analytics solutions."
+  },
+  {
+    "id": 4,
+    "name": "Altruist Technologies Pvt Ltd",
+    "website": "https://www.altruistindia.com/",
+    "industry": "IT Services and Business Process Outsourcing",
+    "description": "Technology and business services company working across IT services, telecom platforms, business process outsourcing, and digital solutions."
+  },
+  {
+    "id": 5,
+    "name": "Amantya Tech",
+    "website": "https://www.amantyatech.com/",
+    "industry": "Software Engineering and Digital Transformation",
+    "description": "Technology engineering company working in AI, software, cloud, data, telecommunications, GIS, 5G, and digital engineering."
+  },
+  {
+    "id": 6,
+    "name": "Arcesium",
+    "website": "https://www.arcesium.com/",
+    "industry": "Financial Technology",
+    "description": "Provides data, operations, and analytics technology for asset managers, hedge funds, banks, and other financial services organizations."
+  },
+  {
+    "id": 7,
+    "name": "belzabar",
+    "website": "https://www.belzabar.com/",
+    "industry": "Software Development and IT Services",
+    "description": "Software development company creating web and mobile applications, enterprise systems, high-performance software, automation solutions, and data intelligence tools."
+  },
+  {
+    "id": 8,
+    "name": "BigBasket.com",
+    "website": "https://www.bigbasket.com/",
+    "industry": "E-commerce and Quick Commerce",
+    "description": "Online grocery and quick-commerce platform offering food, household essentials, personal care, and other everyday products."
+  },
+  {
+    "id": 9,
+    "name": "Capagimini Exceller",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 10,
+    "name": "congruex asia pacific llp",
+    "website": "https://www.congruex.com/",
+    "industry": "Telecommunications Infrastructure and Engineering",
+    "description": "Entity associated with the Congruex group, which provides engineering and infrastructure services for communications networks. Confirm the local entity's specific service scope before using this description as a definitive company profile."
+  },
+  {
+    "id": 11,
+    "name": "Deep logic Tech",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 12,
+    "name": "DeltaX",
+    "website": "https://www.deltax.com/",
+    "industry": "Advertising Technology and Digital Marketing",
+    "description": "Digital advertising technology platform for managing, measuring, and optimizing digital marketing campaigns."
+  },
+  {
+    "id": 13,
+    "name": "Ecolab",
+    "website": "https://en-in.ecolab.com/",
+    "industry": "Water, Hygiene and Infection Prevention",
+    "description": "Provides water management, hygiene, cleaning, food safety, and infection prevention solutions and services for businesses."
+  },
+  {
+    "id": 14,
+    "name": "Edifecs or Cotivit",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 15,
+    "name": "ElectricPe",
+    "website": "https://www.electricpe.com/",
+    "industry": "Electric Mobility",
+    "description": "Electric vehicle retail and mobility company offering electric scooters, mobility centres, vehicle servicing, and charging-related services."
+  },
+  {
+    "id": 16,
+    "name": "Elevate Services",
+    "website": "https://elevate.law/",
+    "industry": "Legal Services and Legal Technology",
+    "description": "Legal services and technology company providing consulting, legal operations, software, managed services, and AI-supported solutions for legal departments and law firms."
+  },
+  {
+    "id": 17,
+    "name": "FarePortal",
+    "website": "https://www.fareportal.com/",
+    "industry": "Travel Technology",
+    "description": "Travel technology company operating online travel platforms for searching, booking, and managing travel."
+  },
+  {
+    "id": 18,
+    "name": "FloBiz",
+    "website": "https://mybillbook.in/",
+    "industry": "Business Software and FinTech",
+    "description": "Develops digital business tools including billing, accounting, and inventory software for small and medium businesses."
+  },
+  {
+    "id": 19,
+    "name": "Groz Engineering",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 20,
+    "name": "HashedIn By Deloitte",
+    "website": "https://www.hashedin.com/",
+    "industry": "Software Engineering and IT Consulting",
+    "description": "Software engineering and digital technology business focused on cloud-native development and digital product engineering."
+  },
+  {
+    "id": 21,
+    "name": "IBM consulting",
+    "website": "https://www.ibm.com/consulting",
+    "industry": "IT and Business Consulting",
+    "description": "Provides business and technology consulting across AI, data, hybrid cloud, systems implementation, and transformation."
+  },
+  {
+    "id": 22,
+    "name": "ICONMA Associate Recruiter",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 23,
+    "name": "Info Edge",
+    "website": "https://www.infoedgeindia.com/",
+    "industry": "Internet Services and Online Marketplaces",
+    "description": "Indian internet company operating online recruitment, real estate, matrimony, and other classified platforms."
+  },
+  {
+    "id": 24,
+    "name": "ITC",
+    "website": "https://www.itcportal.com/",
+    "industry": "FMCG, Packaging, Paperboards, Agri and IT",
+    "description": "Indian diversified company with businesses spanning fast-moving consumer goods, packaging, paperboards and specialty papers, agriculture, hotels, and information technology."
+  },
+  {
+    "id": 25,
+    "name": "MongoDB software",
+    "website": "https://www.mongodb.com/",
+    "industry": "Database and Cloud Software",
+    "description": "Provides database technology and developer data tools for building and operating modern applications."
+  },
+  {
+    "id": 26,
+    "name": "Mu sigma",
+    "website": "https://www.mu-sigma.com/",
+    "industry": "Decision Science and Analytics",
+    "description": "Uses decision science, data science, analytics, and technology to help organizations solve complex business problems."
+  },
+  {
+    "id": 27,
+    "name": "PrimeXM",
+    "website": "https://www.primexm.com/",
+    "industry": "Financial Trading Technology",
+    "description": "Provides technology infrastructure and connectivity solutions for financial trading businesses."
+  },
+  {
+    "id": 28,
+    "name": "Servosys solution",
+    "website": "https://www.servosys.com/",
+    "industry": "Business Process Automation and Financial Technology",
+    "description": "Software company providing business process automation solutions, including digital lending and workflow automation."
+  },
+  {
+    "id": 29,
+    "name": "SpringRple",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 30,
+    "name": "TATA ADVANCED SYSTEMS LIMITED",
+    "website": "https://www.tataadvancedsystems.com/",
+    "industry": "Aerospace and Defence",
+    "description": "Tata Group's aerospace and defence business providing integrated solutions across aerospace structures, defence systems, land mobility, and airborne platforms."
+  },
+  {
+    "id": 31,
+    "name": "TurboHire Technologies",
+    "website": "https://turbohire.co/",
+    "industry": "HR Technology and Recruitment Automation",
+    "description": "Provides recruitment automation software for managing hiring workflows and candidate evaluation."
+  },
+  {
+    "id": 32,
+    "name": "VARANK Tech Pvt Ltd",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 33,
+    "name": "Vayavya Labs",
+    "website": "https://www.vayavyalabs.com/",
+    "industry": "Embedded Software and Semiconductor Engineering",
+    "description": "Engineering services company specializing in embedded software, silicon-to-system engineering, device drivers, automotive software, verification, and cybersecurity."
+  },
+  {
+    "id": 34,
+    "name": "Vehant Technology",
+    "website": "https://www.vehant.com/",
+    "industry": "AI, Security and Surveillance Technology",
+    "description": "Technology company developing AI-powered imaging and vision solutions for security screening, surveillance, traffic monitoring, and junction enforcement."
+  },
+  {
+    "id": 35,
+    "name": "Vibracoustic India Private Limited",
+    "website": "https://www.vibracoustic.com/",
+    "industry": "Automotive Components and NVH Technology",
+    "description": "Automotive supplier developing vibration-control and noise, vibration, and harshness (NVH) solutions, including components for vehicle powertrains and chassis systems."
+  },
+  {
+    "id": 36,
+    "name": "Vimo",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 37,
+    "name": "Virtulization Tech ltd",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 38,
+    "name": "Accenture Visiting School Program26",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 39,
+    "name": "Alphagrep Securities",
+    "website": "https://www.alpha-grep.com/",
+    "industry": "Quantitative and Algorithmic Trading",
+    "description": "Financial services firm focused on quantitative and algorithmic trading across asset classes, using systematic research, mathematical models, and trading technology."
+  },
+  {
+    "id": 40,
+    "name": "ALSTOM Transport India Limited",
+    "website": "https://www.alstom.com/alstom-india",
+    "industry": "Railway and Sustainable Mobility Technology",
+    "description": "Provides railway transport solutions in India, including technologies and systems supporting passenger mobility, freight transport, and rail infrastructure."
+  },
+  {
+    "id": 41,
+    "name": "A.p .Molar",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 42,
+    "name": "ArguSoft",
+    "website": "https://www.argusoft.com/",
+    "industry": "Software Development and IT Services",
+    "description": "Software engineering company providing software development, testing, technical support, systems integration, and business automation services."
+  },
+  {
+    "id": 43,
+    "name": "Blue Bird India",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 44,
+    "name": "Boldrocchi India Pvt Ltd",
+    "website": "https://www.boldrocchigroup.com/india/",
+    "industry": "Industrial Engineering and Manufacturing",
+    "description": "Industrial engineering and manufacturing business providing fans, blowers, compressors, and environmental pollution-control solutions for industrial applications."
+  },
+  {
+    "id": 45,
+    "name": "Bounteous x Accolite",
+    "website": "https://www.bounteous.com/about/india/",
+    "industry": "Digital Engineering and Technology Consulting",
+    "description": "Digital technology and engineering services business working across software engineering, cloud, data and AI, analytics, experience design, and digital transformation."
+  },
+  {
+    "id": 46,
+    "name": "Capillary",
+    "website": "https://www.capillarytech.com/",
+    "industry": "Enterprise SaaS and Customer Loyalty Technology",
+    "description": "Provides cloud-based customer loyalty, customer data, and engagement platforms that help brands manage loyalty programs and improve customer experiences."
+  },
+  {
+    "id": 47,
+    "name": "Cloud Mentor Software Pvt. Ltd",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 48,
+    "name": "Cognida Pvt.Ltd",
+    "website": "https://main.cognida.ai/",
+    "industry": "Artificial Intelligence, Data Analytics and Software Engineering",
+    "description": "AI-focused technology consulting and software engineering company working across artificial intelligence, data and analytics, machine learning, and digital engineering."
+  },
+  {
+    "id": 49,
+    "name": "CSG systems",
+    "website": "https://www.csgi.com/",
+    "industry": "Enterprise Software and Customer Experience Technology",
+    "description": "Enterprise software business providing solutions for customer engagement, billing, payments, and digital customer journeys."
+  },
+  {
+    "id": 50,
+    "name": "Deloitte USI",
+    "website": "https://www.deloitte.com/",
+    "industry": "Professional Services, Consulting and Technology",
+    "description": "Professional services organization providing consulting, audit, tax, risk advisory, technology, and business transformation services."
+  },
+  {
+    "id": 51,
+    "name": "E6Data",
+    "website": "https://e6data.com/",
+    "industry": "Data Infrastructure and Cloud Computing",
+    "description": "Data infrastructure company developing a lakehouse compute engine for analytics, SQL processing, streaming, and AI workloads."
+  },
+  {
+    "id": 52,
+    "name": "EazyDiner Pvt. Ltd",
+    "website": "https://www.eazydiner.com/",
+    "industry": "Restaurant Technology and Online Reservations",
+    "description": "Digital restaurant discovery and dining platform offering restaurant reservations, dining deals, reviews, and payment and savings features."
+  },
+  {
+    "id": 53,
+    "name": "Evalueserve Pvt. Ltd",
+    "website": "https://www.evalueserve.com/",
+    "industry": "Analytics, Research and Business Intelligence",
+    "description": "Global analytics and research services company combining data, AI, domain expertise, and managed services to support business research and decision-making."
+  },
+  {
+    "id": 54,
+    "name": "Evernorth Health Services India",
+    "website": "https://www.evernorth.com/",
+    "industry": "Healthcare Services and Pharmacy Benefits",
+    "description": "Healthcare services organization offering pharmacy, care, and benefit services intended to improve access, affordability, and healthcare outcomes."
+  },
+  {
+    "id": 55,
+    "name": "EY India",
+    "website": "https://www.ey.com/en_in",
+    "industry": "Professional Services and Consulting",
+    "description": "Professional services organization providing assurance, consulting, strategy and transactions, and tax services, supported by technology and industry expertise."
+  },
+  {
+    "id": 56,
+    "name": "FarEye",
+    "website": "https://fareye.com/",
+    "industry": "Logistics Technology",
+    "description": "Provides AI-powered delivery management software for route planning, logistics operations, shipment visibility, and last-mile delivery."
+  },
+  {
+    "id": 57,
+    "name": "Fenesta Building Systems",
+    "website": "https://www.fenesta.com/",
+    "industry": "Building Products and Manufacturing",
+    "description": "Building products company manufacturing and supplying uPVC and aluminium windows, doors, and related architectural solutions."
+  },
+  {
+    "id": 58,
+    "name": "Fractal Analytics",
+    "website": "https://fractal.ai/",
+    "industry": "Artificial Intelligence and Analytics",
+    "description": "Enterprise AI company delivering analytics, AI engineering, and data-driven solutions to support business decisions and transformation."
+  },
+  {
+    "id": 59,
+    "name": "Fractal Analytics Inc",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 60,
+    "name": "Future First",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 61,
+    "name": "GoDaddy India",
+    "website": "https://www.godaddy.com/en-in",
+    "industry": "Internet Services and Web Hosting",
+    "description": "Provides domain registration, website hosting, website-building tools, and online services for individuals and businesses."
+  },
+  {
+    "id": 62,
+    "name": "GreyB research Pvt. Ltd",
+    "website": "https://greyb.com/",
+    "industry": "Innovation Research and Intellectual Property",
+    "description": "Research and consulting firm providing intellectual property intelligence and R&D insights to help organizations evaluate technologies and innovation opportunities."
+  },
+  {
+    "id": 63,
+    "name": "Groz-Beckert Asia Pvt. Ltd",
+    "website": "https://www.groz-beckert.com/",
+    "industry": "Textile Machinery and Precision Components",
+    "description": "Groz-Beckert develops precision tools, needles, and system components used in textile manufacturing, including knitting, weaving, sewing, and nonwovens applications."
+  },
+  {
+    "id": 64,
+    "name": "Hashira",
+    "website": "https://hashira.io/",
+    "industry": "Blockchain, Web3 and AI Engineering",
+    "description": "Technology company focused on blockchain infrastructure, Web3 applications, decentralized finance, smart contracts, and AI-related engineering."
+  },
+  {
+    "id": 65,
+    "name": "Hike Education Pvt. Ltd",
+    "website": "https://hikeeducation.com/",
+    "industry": "Education Technology and Online Education",
+    "description": "Education services platform that helps learners explore online and distance-learning degree and diploma programmes offered by partner universities."
+  },
+  {
+    "id": 66,
+    "name": "HLS Asia Limited",
+    "website": "https://hlsasia.com/",
+    "industry": "Oilfield Services and Energy",
+    "description": "Oilfield services company providing wireline logging, perforation, data processing, interpretation, and related services to exploration and production companies."
+  },
+  {
+    "id": 67,
+    "name": "Hushh inc",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 68,
+    "name": "Hyundai Motors India Ltd (HMIL)",
+    "website": "https://www.hyundai.com/in/en",
+    "industry": "Automotive Manufacturing",
+    "description": "Hyundai Motor India manufactures and sells passenger vehicles and provides related mobility, service, and automotive solutions."
+  },
+  {
+    "id": 69,
+    "name": "India YAMAHA Motor Pvt. Ltd",
+    "website": "https://www.yamaha-motor-india.com/",
+    "industry": "Automotive and Motorcycle Manufacturing",
+    "description": "Yamaha's Indian motorcycle business involved in the manufacture and sale of motorcycles, scooters, and related mobility products."
+  },
+  {
+    "id": 70,
+    "name": "Itinker",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 71,
+    "name": "JMAN Group Private Limited",
+    "website": "https://jmangroup.com/",
+    "industry": "Data Analytics and Consulting",
+    "description": "Consulting and technology firm combining commercial strategy, data science, and data engineering to help private equity funds and portfolio companies make better decisions."
+  },
+  {
+    "id": 72,
+    "name": "Joveo Technologies Pvt Ltd",
+    "website": "https://www.joveo.com/",
+    "industry": "Recruitment Technology and AI",
+    "description": "Recruitment technology company using data science and AI to help employers attract, source, engage, and hire candidates through recruitment marketing and talent acquisition tools."
+  },
+  {
+    "id": 73,
+    "name": "JSW Group",
+    "website": "https://www.jsw.in/",
+    "industry": "Steel, Energy, Cement and Infrastructure",
+    "description": "Diversified Indian business group with operations across steel, energy, infrastructure, cement, paints, ventures, defence, and other businesses."
+  },
+  {
+    "id": 74,
+    "name": "Jungleworks Pvt. Ltd",
+    "website": "https://jungleworks.com/",
+    "industry": "SaaS and On-Demand Business Technology",
+    "description": "Software company offering configurable SaaS products for on-demand businesses, including delivery management, customer engagement, and business operations."
+  },
+  {
+    "id": 75,
+    "name": "KPMG",
+    "website": "https://kpmg.com/in/en.html",
+    "industry": "Audit, Tax and Advisory Services",
+    "description": "Professional services organization providing audit, tax, and advisory services, including risk management, business transformation, and technology consulting."
+  },
+  {
+    "id": 76,
+    "name": "KREATIVAN TECHNOLOGIES",
+    "website": "https://kreativantech.com/",
+    "industry": "IT Services, Web and Mobile Application Development",
+    "description": "Digital technology and development agency providing website development, mobile application development, UI/UX design, and digital marketing services."
+  },
+  {
+    "id": 77,
+    "name": "LOGICAPT INFORMATICS PVT LTD",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 78,
+    "name": "Malomatia India Technology Services",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 79,
+    "name": "Maq software",
+    "website": "https://maqsoftware.com/",
+    "industry": "Software Engineering, AI and Data Analytics",
+    "description": "Software engineering company helping enterprises modernize data platforms, build analytics solutions, adopt AI, and accelerate cloud transformation."
+  },
+  {
+    "id": 80,
+    "name": "Markets and Market Research conctent",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 81,
+    "name": "Marsh and Mc.Lennan",
+    "website": "https://www.marsh.com/",
+    "industry": "Risk Advisory, Insurance and Consulting",
+    "description": "Global professional services business providing risk, insurance, reinsurance, people, investment, and management consulting capabilities. The group adopted the Marsh brand in 2026."
+  },
+  {
+    "id": 82,
+    "name": "Marvell Technology",
+    "website": "https://www.marvell.com/",
+    "industry": "Semiconductors and Data Infrastructure",
+    "description": "Semiconductor company developing data infrastructure technologies for data centers, networking, carrier infrastructure, enterprise systems, and automotive applications."
+  },
+  {
+    "id": 83,
+    "name": "MSG Global Solutions India Pvt Ltd",
+    "website": "https://www.msg-global.com/",
+    "industry": "IT Consulting and Digital Transformation",
+    "description": "Technology consulting and implementation business serving insurers and other industries through business and IT strategy, digitalization, and operational solutions."
+  },
+  {
+    "id": 84,
+    "name": "Navikenz Inc",
+    "website": "https://navikenz.com/",
+    "industry": "AI Consulting and Digital Engineering",
+    "description": "Technology and consulting company providing AI and machine learning services, digital engineering, business consulting, and data management solutions."
+  },
+  {
+    "id": 85,
+    "name": "NB Media Productions",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 86,
+    "name": "Nearby Technologies Private Limited (Pay Nearby)",
+    "website": "https://paynearby.in/",
+    "industry": "FinTech and Digital Financial Services",
+    "description": "Indian fintech business enabling assisted digital financial services through a retail network, including digital payments, banking-related services, and utility payments."
+  },
+  {
+    "id": 87,
+    "name": "One Banc Technologies Pvt. Ltd",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 88,
+    "name": "phronesis partner",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 89,
+    "name": "PPN Solutions Pvt. Ltd",
+    "website": "https://ppnsolutions.com/",
+    "industry": "Enterprise IT Consulting, CPM and Business Intelligence",
+    "description": "Consulting company specializing in corporate performance management and business intelligence, including planning, financial consolidation, reporting, and business analysis solutions."
+  },
+  {
+    "id": 90,
+    "name": "Priority IDC Private Limited",
+    "website": "https://priorityidcprivatelimited.com/",
+    "industry": "IT Services and Technology Solutions",
+    "description": "Company presenting itself as an IT solutions provider. Its precise service portfolio should be confirmed from additional company materials before expanding this description."
+  },
+  {
+    "id": 91,
+    "name": "Recruit CRM",
+    "website": "https://recruitcrm.io/",
+    "industry": "Recruitment Software and HR Technology",
+    "description": "Software company providing an applicant tracking system and recruitment CRM tools to help recruitment and staffing agencies manage candidates, clients, and hiring workflows."
+  },
+  {
+    "id": 92,
+    "name": "Robosoft Solution Pvt Ltd",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 93,
+    "name": "RTS Corporation (Revenue Technology Services)",
+    "website": "https://www.rtscorp.com/",
+    "industry": "Travel Technology and Revenue Management",
+    "description": "Technology and consulting company specializing in revenue management, dynamic pricing, planning, and related solutions for the travel and transportation industry."
+  },
+  {
+    "id": 94,
+    "name": "SAP LABS",
+    "website": "https://www.sap.com/india/about/labs-india.html",
+    "industry": "Enterprise Software and Product Engineering",
+    "description": "SAP's India innovation and development organization, contributing to product strategy, enterprise software development, cloud platforms, and innovation across SAP solutions."
+  },
+  {
+    "id": 95,
+    "name": "Scaler Cntent",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 96,
+    "name": "State Street corporation",
+    "website": "https://www.statestreet.com/",
+    "industry": "Financial Services and Investment Management",
+    "description": "Financial services company serving institutional investors through investment servicing, custody and fund administration, markets and financing, and investment management."
+  },
+  {
+    "id": 97,
+    "name": "Survey2Connect Private Limited (Xebo.ai)",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 98,
+    "name": "Think41",
+    "website": "https://www.think41.com/",
+    "industry": "Generative AI and Enterprise Technology",
+    "description": "Technology company focused on full-stack generative AI, enterprise AI systems, and intelligent software platforms that help organizations improve workflows and decision-making."
+  },
+  {
+    "id": 99,
+    "name": "Think Future Technologies Pvt. Ltd",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 100,
+    "name": "Unthinkable Solution",
+    "website": "https://www.unthinkable.co/",
+    "industry": "Software Engineering and Digital Product Development",
+    "description": "Software engineering company helping businesses build digital products and software solutions through product engineering, technology consulting, and dedicated engineering teams."
+  },
+  {
+    "id": 101,
+    "name": "VizExperts India Pvt Ltd",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 102,
+    "name": "Warner Bros",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 103,
+    "name": "Watchgaurd Technologies",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 104,
+    "name": "Wizni Software",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 105,
+    "name": "zentrades india pvt.ltd",
+    "website": null,
+    "industry": null,
+    "description": null
+  },
+  {
+    "id": 106,
+    "name": "Zeotap India ltd",
+    "website": "https://zeotap.com/",
+    "industry": "Customer Data Platforms and Marketing Technology",
+    "description": "Technology company providing customer data platform solutions that help organizations unify, govern, analyze, and activate customer data for marketing and business use cases."
+  },
+  {
+    "id": 107,
+    "name": "ZS Associates",
+    "website": "https://www.zs.com/",
+    "industry": "Management Consulting, Data Science and Technology",
+    "description": "Global management consulting and technology firm combining strategy, data science, analytics, AI, and software to help organizations solve business and customer challenges."
+  }
+]
