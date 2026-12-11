@@ -85,6 +85,12 @@ app.add_middleware(RateLimitMiddleware)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
+    # Allow any Vercel deployment/preview URL and any local dev port so
+    # frontend deployments are never blocked by an origin mismatch.
+    allow_origin_regex=(
+        r"https://[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.vercel\.app"
+        r"|http://(localhost|127\.0\.0\.1)(:\d+)?"
+    ),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
